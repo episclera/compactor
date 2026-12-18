@@ -1,0 +1,52 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 280px));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.centered {
+  justify-content: center;
+}
+
+.card {
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--cc-color-surface);
+  border: 1px solid var(--cc-color-border);
+  border-radius: var(--cc-radius-lg);
+  box-shadow: var(--cc-shadow-md);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #14b3a3, #0b6f66);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.role {
+  font-size: 0.85rem;
+  color: var(--cc-color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.bio {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.links a {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}

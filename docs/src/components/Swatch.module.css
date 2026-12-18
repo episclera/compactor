@@ -1,0 +1,33 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.swatch {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--cc-color-surface);
+  border: 1px solid var(--cc-color-border);
+  border-radius: var(--cc-radius-md);
+}
+
+.chip {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--cc-radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.role {
+  font-size: 0.8rem;
+  color: var(--cc-color-text-muted);
+}
