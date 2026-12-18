@@ -75,13 +75,13 @@ const FEATURES: { icon: string; title: string; body: ReactNode; to: string; cta:
 
 const QUICK_START = `import { compress, decompress } from '@circuit/core';
 
-const value = compress(JSON.stringify(report)); // 'C9Gf\\'Q4n\`;yY9Ie4…' — plain text
+const value = compress(JSON.stringify(report)); // 'C9Gf…' — plain keyboard symbols
 const restored = decompress(value);              // the original string, exactly`;
 
-const CLI = `$ circuit compress server.log
-server.log → server.log.circuit  48.2 MB → 4.1 MB (8.5%)  2.3 s
+const CLI = `$ circuit compress words.txt
+words.txt → words.txt.circuit  2.4 MB → 735 KB (30.2%)  431 ms
 
-$ circuit decompress server.log.circuit -o restored.log
+$ circuit decompress words.txt.circuit -o restored.txt
 $ circuit compress --value "hello hello hello hello"
 C8^~in~Y{&K)7Nw![Rh|;pM00`;
 
