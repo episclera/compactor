@@ -33,36 +33,24 @@ function Icon({ d }: { d: string }): ReactNode {
 const FEATURES: { icon: string; title: string; body: ReactNode; to: string; cta: string }[] = [
   {
     icon: 'M3 12h4l3-7 4 14 3-7h4',
-    title: 'Smaller, and Safe to Paste',
-    body: (
-      <>
-        Real compression (smaller than <code>gzip -9</code> on typical text) written in plain
-        letters, digits and keyboard symbols. Store it in a text column, a JSON field or a URL, or
-        ask for compact bytes instead.
-      </>
-    ),
+    title: 'Small and Paste-safe',
+    body: 'Your data gets smaller and stays plain text you can put anywhere.',
     to: '/docs/guides/output-and-dictionaries',
-    cta: 'Text, bytes and URLs',
+    cta: 'Learn more',
   },
   {
     icon: 'M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z',
-    title: 'Decompress Needs Nothing Else',
-    body: (
-      <>
-        Every value carries its format, settings, original type and a checksum.{' '}
-        <code>decompress(value)</code> just works, and a damaged value fails with a clear error
-        instead of returning wrong data.
-      </>
-    ),
+    title: 'Nothing to Configure',
+    body: 'Every value knows how to restore itself, so decompressing just works.',
     to: '/docs/getting-started',
     cta: 'Get started',
   },
   {
     icon: 'M4 6h16v4H4zM4 14h16v4H4z',
     title: 'Any Size, Anywhere',
-    body: 'Stream gigabytes with flat memory, from code or the CLI. Zero dependencies, so the same library runs in Node.js, browsers, workers and at the edge.',
+    body: 'From a short string to a huge file, in the browser, on the server or in the terminal.',
     to: '/docs/guides/large-files-and-streams',
-    cta: 'Stream large files',
+    cta: 'Learn more',
   },
 ];
 
