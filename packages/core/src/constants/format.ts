@@ -9,6 +9,15 @@
  *   4 bytes     CRC-32 of the original bytes, big-endian (only when the checksum bit is set)
  *   …           payload (the original bytes when stored, the range-coded stream otherwise)
  *
+ * Streamed layout (method BLOCKS, what `createCompressStream()` writes): the header byte alone,
+ * then blocks of at most STREAM_BLOCK_BYTES original bytes each, then a zero varint:
+ *
+ *   varint      block original length (0 ends the stream)
+ *   byte        block method (stored or LZ)
+ *   varint      block payload length (LZ blocks only; a stored block's payload is its original)
+ *   4 bytes     CRC-32 of the block's original bytes (only when the checksum bit is set)
+ *   …           block payload
+ *
  * Text layout (what `compress()` returns by default): one dictionary marker character followed by
  * the binary layout written in that dictionary's symbols (see `codec/base-n.ts`).
  *
@@ -18,6 +27,10 @@ export const FORMAT_VERSION = 1;
 
 export const METHOD_STORED = 0;
 export const METHOD_LZ = 1;
+export const METHOD_BLOCKS = 2;
+
+/** Original bytes per block in a streamed value — what bounds a stream's memory use. */
+export const STREAM_BLOCK_BYTES = 8 * 1024 * 1024;
 
 export const KIND_TEXT = 0;
 export const KIND_BYTES = 1;
