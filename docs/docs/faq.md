@@ -90,4 +90,4 @@ keep reading older formats. A value from a *newer* version fails with a clear
 ## Does it work offline / in a worker / at the edge?
 
 Yes. It's plain JavaScript with no I/O, so it runs anywhere: Web Workers, Service Workers,
-Cloudflare Workers, Vercel/Netlify edge functions, React Native.
+Cloudflare Workers and Vercel/Netlify edge functions.

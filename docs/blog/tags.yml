@@ -1,0 +1,9 @@
+announcement:
+  label: Announcement
+  description: News about Circuit releases.
+design:
+  label: Design
+  description: How and why Circuit works the way it does.
+guide:
+  label: Guide
+  description: Hands-on walkthroughs.
