@@ -1,7 +1,7 @@
 {
   "name": "@circuit/core",
   "version": "0.0.0",
-  "description": "Lossless compression that turns any text or binary value into a short, self-describing string of plain English-keyboard symbols. Zero dependencies.",
+  "description": "Shrink your data into short strings you can paste anywhere.",
   "license": "MIT",
   "homepage": "https://github.com/episclera/circuit#readme",
   "repository": {

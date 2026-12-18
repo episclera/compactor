@@ -1,8 +1,10 @@
 # @circuit/core
 
-Lossless compression that turns any text or bytes into a short, **self-describing** string of plain
-keyboard symbols — safe to paste, store in a text column, put in JSON or a URL. Zero dependencies;
-runs in Node, browsers, Deno, Bun and workers.
+**Shrink your data into short strings you can paste anywhere.**
+
+Lossless compression whose output is a short, self-describing string of plain keyboard symbols — safe
+to store in a text column, put in JSON or a URL. Zero dependencies; runs in Node, browsers, Deno, Bun
+and workers.
 
 ```sh
 npm install @circuit/core

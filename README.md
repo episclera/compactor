@@ -5,7 +5,7 @@
 <h1 align="center">Circuit</h1>
 
 <p align="center">
-  <b>Lossless compression that turns any text or file into a short, self-describing string of plain keyboard symbols.</b><br/>
+  <b>Shrink your data into short strings you can paste anywhere.</b><br/>
   Zero dependencies · Node, browsers, Deno, Bun · Library and CLI
 </p>
 
