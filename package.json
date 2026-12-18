@@ -15,6 +15,7 @@
   "scripts": {
     "build": "npm run build -w @circuit/core && npm run build -w @circuit/cli",
     "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint:fix --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:core": "npm run test -w @circuit/core",
     "test:cli": "npm run test -w @circuit/cli",
@@ -28,10 +29,15 @@
     "example:url-safe": "bash scripts/examples/run.sh url-safe",
     "example:errors": "bash scripts/examples/run.sh errors",
     "release": "npm publish -w @circuit/core -w @circuit/cli",
-    "release:commit": "node scripts/ci_cd/release-commit.mjs"
+    "release:commit": "node scripts/ci_cd/release-commit.mjs",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^24.4.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "typescript": "~6.0.3"
   }
