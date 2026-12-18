@@ -10,7 +10,7 @@ export interface CompressOptions {
   readonly level?: CompressionLevel;
   /**
    * Which symbols the text output is written in. `'default'` (94 symbols: letters, digits and
-   * ASCII punctuation) or `'url-safe'` (66 symbols, nothing to escape in a URL; ~4% longer).
+   * ASCII punctuation) or `'url-safe'` (66 symbols, nothing to escape in a URL; ~9% longer).
    * Recorded in the value itself. Only for text output.
    */
   readonly dictionary?: DictionaryName;

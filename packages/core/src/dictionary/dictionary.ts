@@ -31,7 +31,7 @@ export const DEFAULT_DICTIONARY_NAME: DictionaryName = 'default';
 /**
  * The built-in dictionaries. `default` is the English alphabet, digits and every printable ASCII
  * punctuation symbol (94 symbols). `url-safe` drops the punctuation that needs escaping in a URL
- * (66 symbols), at the cost of ~4% longer output.
+ * (66 symbols), at the cost of ~9% longer output.
  */
 export const DICTIONARIES: Readonly<Record<DictionaryName, Dictionary>> = Object.freeze({
   default: define('default', 'C', DIGITS + UPPER + LOWER + PUNCTUATION),
