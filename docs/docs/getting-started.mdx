@@ -1,0 +1,117 @@
+---
+id: getting-started
+title: Getting Started
+sidebar_label: Getting Started
+description: Install Circuit, compress your first value and restore it — in under a minute.
+keywords:
+  [circuit, compression, getting started, install, compress, decompress, javascript, typescript]
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Getting Started
+
+Circuit compresses text and files losslessly. By default the result is a short string made only of
+letters, digits and keyboard symbols, so you can put it anywhere text goes. Restoring it gives you back
+exactly what you put in, byte for byte.
+
+## Install
+
+<Tabs groupId="package-manager">
+  <TabItem value="npm" label="npm" default>
+
+```bash
+npm install @circuit/core
+```
+
+  </TabItem>
+  <TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @circuit/core
+```
+
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+
+```bash
+yarn add @circuit/core
+```
+
+  </TabItem>
+</Tabs>
+
+`@circuit/core` has **no dependencies** and runs in Node.js 20 or later, Deno, Bun and every modern
+browser. It ships ES modules with TypeScript types included.
+
+Want the command-line tool instead? See [CLI](./cli.md) (`npm install -g @circuit/cli`).
+
+## Compress and decompress
+
+```ts
+import { compress, decompress } from '@circuit/core';
+
+const value = compress('ABCD');
+// → "C8LO7Y,5+a4.0'"
+
+const original = decompress(value);
+// → 'ABCD'
+```
+
+That's the whole API for most apps. Prefer a single import? The default export has the same
+functions:
+
+```ts
+import circuit from '@circuit/core';
+
+circuit.decompress(circuit.compress('ABCD')); // 'ABCD'
+```
+
+:::note Tiny inputs get longer, not shorter
+`'ABCD'` became 14 characters. Every value carries a small header (what it is and how to restore it)
+plus a checksum, so very short inputs grow. Compression pays off on anything with repetition: JSON,
+logs, HTML, source code, CSV. A 5.6 KB JSON list of users becomes about 510 characters. See
+[How it works](./how-it-works.md#what-compresses-well) for what to expect.
+:::
+
+## The value describes itself
+
+You never tell `decompress` how a value was made. Each value records:
+
+- **which format and method** was used,
+- **which dictionary** its symbols come from (the first character: `C` for the default dictionary,
+  `U` for url-safe),
+- **whether the original was a string or bytes**, so you get the same type back,
+- **a checksum**, so a damaged or truncated value is detected instead of silently giving wrong data.
+
+So this works no matter which options were used to compress:
+
+```ts
+const a = compress(text, { level: 9, dictionary: 'url-safe' });
+const b = compress(bytes, { output: 'bytes', checksum: false });
+
+decompress(a); // string
+decompress(b); // Uint8Array
+```
+
+## Strings and bytes
+
+Pass a string and you get a string back. Pass a `Uint8Array` (or a Node `Buffer`) and you get a
+`Uint8Array` back:
+
+```ts
+const packed = compress(new TextEncoder().encode('raw bytes'));
+const bytes = decompress(packed); // Uint8Array
+```
+
+TypeScript knows this too: `decompress(compress('x'))` is typed as `string`. More in
+[Text and bytes](./guides/text-and-bytes.md).
+
+## Next steps
+
+- [Text or binary output, and URL-safe values](./guides/output-and-dictionaries.md)
+- [Compressing large files with streams](./guides/large-files-and-streams.md)
+- [Handling errors](./guides/errors.md)
+- [The `circuit` command-line tool](./cli.md)
+- [Full API reference](./api-reference.md)
