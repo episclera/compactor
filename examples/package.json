@@ -1,0 +1,10 @@
+{
+  "name": "@circuit/examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runnable examples of @circuit/core — run them with `npm run example:<name>` from the repo root.",
+  "type": "module",
+  "dependencies": {
+    "@circuit/core": "*"
+  }
+}

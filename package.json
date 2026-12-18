@@ -10,10 +10,11 @@
   },
   "workspaces": [
     "packages/*",
-    "examples"
+    "examples",
+    "docs"
   ],
   "scripts": {
-    "build": "npm run build -w @circuit/core && npm run build -w @circuit/cli",
+    "build": "npm run build -w @circuit/core && npm run build -w @circuit/cli && npm run build -w @circuit/docs",
     "lint": "npm run lint --workspaces --if-present",
     "lint:fix": "npm run lint:fix --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
@@ -24,9 +25,11 @@
     "setup": "bash scripts/dev/setup.sh",
     "cli": "bash scripts/cli/run.sh",
     "roundtrip": "bash scripts/dev/roundtrip.sh",
+    "dev:docs": "bash scripts/dev/start-docs.sh",
     "example:basic": "bash scripts/examples/run.sh basic",
     "example:bytes": "bash scripts/examples/run.sh bytes",
     "example:url-safe": "bash scripts/examples/run.sh url-safe",
+    "example:streams": "bash scripts/examples/run.sh streams",
     "example:errors": "bash scripts/examples/run.sh errors",
     "release": "npm publish -w @circuit/core -w @circuit/cli",
     "release:commit": "node scripts/ci_cd/release-commit.mjs",

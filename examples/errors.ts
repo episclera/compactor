@@ -1,0 +1,27 @@
+// npm run example:errors
+// Every failure is a CircuitError with a stable `code` and a message that says what to do.
+import { compress, decompress, isCircuitError } from '@circuit/core';
+
+const attempts: [string, () => unknown][] = [
+  ['not a Circuit value', () => decompress('hello world')],
+  ['a character changed in transit', () => decompress(compress('some text').replace(/.$/, ' '))],
+  [
+    'cut off while copying',
+    () => decompress(compress('a longer piece of text to compress').slice(0, 12)),
+  ],
+  ['a typo in an option', () => compress('x', { levle: 3 } as never)],
+  ['an object instead of text', () => compress({ id: 1 } as never)],
+  [
+    'too big for the limit',
+    () => decompress(compress(new Uint8Array(10_000_000)), { maxOutputBytes: 1_000_000 }),
+  ],
+];
+
+for (const [label, attempt] of attempts) {
+  try {
+    attempt();
+  } catch (error) {
+    if (!isCircuitError(error)) throw error;
+    console.log(`${label}\n  code:    ${error.code}\n  message: ${error.message}\n`);
+  }
+}
