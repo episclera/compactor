@@ -1,7 +1,14 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
+    // TypeScript 6 deprecates `baseUrl`, which the Docusaurus preset still sets: unset it and
+    // redeclare `@site/*` here, where paths resolve relative to this file.
+    "baseUrl": null,
+    "paths": {
+      "@site/*": ["./*"]
+    },
     "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true
   },
   "include": ["src/", "docusaurus.config.ts", "sidebars.ts"],

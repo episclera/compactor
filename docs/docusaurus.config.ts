@@ -1,7 +1,7 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import sidebars from './sidebars';
+import sidebars from './sidebars.ts';
 
 const REPO_URL = 'https://github.com/episclera/circuit';
 const SITE_URL = 'https://episclera.github.io/circuit/';
