@@ -113,7 +113,7 @@ export function inspect(compressed: Compressed | CompressedBytes): CompressedInf
     dictionary: isText ? dictionaryOf(compressed.trim()).name : null,
     compressedLength,
     ratio: originalBytes === 0 ? Infinity : compressedLength / originalBytes,
-    checksum: header.checksum !== undefined,
+    checksum: header.hasChecksum,
   };
 }
 

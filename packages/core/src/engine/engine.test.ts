@@ -80,7 +80,8 @@ describe('LZ engine', () => {
     for (let i = 0; i < 300; i++) {
       const broken = packed.slice();
       const noise = randomBytes(4, i + 1);
-      broken[1 + ((noise[0]! * 256 + noise[1]!) % (broken.length - 1))] ^= noise[2]! | 1;
+      const index = 1 + ((noise[0]! * 256 + noise[1]!) % (broken.length - 1));
+      broken[index] = broken[index]! ^ (noise[2]! | 1);
       try {
         lzDecompress(broken, text.length);
       } catch (error) {

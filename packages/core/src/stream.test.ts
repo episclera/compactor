@@ -62,6 +62,7 @@ describe('streams', () => {
     );
     assert.ok(packed.length < big.length / 3);
     assert.equal(inspect(packed).method, 'stream');
+    assert.equal(inspect(packed).checksum, true);
     assert.equal(inspect(packed).originalBytes, big.length);
     const restored = await collect(source(split(packed, 3)).pipeThrough(createDecompressStream()));
     assert.ok(Buffer.from(restored).equals(Buffer.from(big)));

@@ -59,7 +59,7 @@ describe('container', () => {
 
   it('detects a changed byte through the checksum', () => {
     const packed = pack(randomBytes(100), KIND_BYTES, options);
-    packed[50] ^= 1;
+    packed[50] = packed[50]! ^ 1;
     assert.throws(
       () => unpack(packed, Infinity),
       (e) => isCircuitError(e, 'CHECKSUM_MISMATCH'),
