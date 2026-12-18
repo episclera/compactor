@@ -20,7 +20,7 @@ export interface CompressOptions {
    */
   readonly checksum?: boolean;
   /**
-   * `'text'` (default): a string of dictionary symbols, safe to paste, store or send anywhere text
+   * `'text'` (default): a string of dictionary symbols, safe to store or send anywhere text
    * goes. `'bytes'`: a Uint8Array, ~18% smaller than text, for files and binary storage.
    */
   readonly output?: 'text' | 'bytes';

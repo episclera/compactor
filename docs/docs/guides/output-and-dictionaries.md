@@ -2,7 +2,7 @@
 id: output-and-dictionaries
 title: Output and Dictionaries
 sidebar_label: Output & Dictionaries
-description: Choose between paste-safe text output and compact binary, and between the default and url-safe dictionaries.
+description: Choose between plain-text output and compact binary, and between the default and url-safe dictionaries.
 keywords: [circuit, url-safe compression, base94, text output, binary output, dictionary]
 ---
 
@@ -10,7 +10,7 @@ keywords: [circuit, url-safe compression, base94, text output, binary output, di
 
 ## Text or bytes
 
-`compress` returns **text** by default: a string you can paste, email, put in a URL, a database text
+`compress` returns **text** by default: a string you can email, put in a URL, a database text
 column, a JSON field or a `localStorage` entry.
 
 ```ts

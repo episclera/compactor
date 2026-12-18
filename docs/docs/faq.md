@@ -39,7 +39,7 @@ example 1.40 MB vs 1.64 MB for `typescript.js`), and brotli is smaller than both
 built-in dictionary of common web text, which helps it a lot on web content. See the
 [numbers](./how-it-works.md#real-numbers).
 
-Pick Circuit when you want text output that's safe to paste anywhere, values that describe
+Pick Circuit when you want to save space with values that describe
 themselves, zero dependencies, or the same behaviour in every runtime. Pick gzip/brotli when you
 need an HTTP `Content-Encoding` or interoperability with other tools.
 

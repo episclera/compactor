@@ -5,7 +5,7 @@ import { compress, decompress } from '@circuit/core';
 const pixels = new Uint8Array(64 * 64 * 4);
 for (let i = 0; i < pixels.length; i += 4) pixels.set([30, 144, 255, 255], i); // a blue square
 
-// Text output (the default): safe to paste, put in JSON, a cookie or a query string.
+// Text output (the default): safe to put in JSON, a cookie or a query string.
 const asText = compress(pixels);
 // Binary output: about 18% smaller than text.
 const asBytes = compress(pixels, { output: 'bytes', level: 9 });

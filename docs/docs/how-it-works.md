@@ -82,7 +82,7 @@ can do is shrink the data people actually have, which is full of patterns.
 
 When compressing doesn't help, Circuit stores the data unchanged instead, so binary output is never
 more than a few bytes bigger than the input. Text output additionally costs about 22% for writing
-bytes as symbols: the price of being paste-safe.
+bytes as symbols: the price of using only keyboard symbols.
 
 ### Real numbers
 
@@ -97,5 +97,5 @@ Binary output at the default level (6), compared with `gzip -9` and `brotli` (de
 
 Circuit sits between gzip and brotli. It's smaller than `gzip -9` on text, while brotli (which ships
 a large built-in dictionary of common web text) is smaller still. Circuit's advantages are
-elsewhere: zero dependencies, identical behaviour everywhere JavaScript runs, paste-safe text
+elsewhere: zero dependencies, identical behaviour everywhere JavaScript runs, plain-text output
 output, and self-describing values.

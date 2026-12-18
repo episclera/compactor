@@ -3,13 +3,13 @@ slug: introducing-circuit
 title: Introducing Circuit
 authors: [gheorghe]
 tags: [announcement]
-description: Circuit is a zero-dependency lossless compression library and CLI for JavaScript that turns text and files into short, paste-safe, self-describing strings.
+description: Circuit is a zero-dependency lossless compression library and CLI for JavaScript that makes text and files smaller to save space.
 keywords: [circuit, compression, javascript, typescript, zero dependencies, cli, announcement]
 ---
 
-**Circuit is a lossless compression library for JavaScript and TypeScript.** It turns text and files
-into short strings made only of letters, digits and keyboard symbols, and it does it with zero
-dependencies, in Node.js and in the browser. Today we're releasing `@circuit/core` and the
+**Circuit is a lossless compression library for JavaScript and TypeScript.** It makes text and files
+smaller so they take less space, and it does it with zero dependencies, in Node.js and in the
+browser. Today we're releasing `@circuit/core` and the
 `circuit` command-line tool.
 
 <!-- truncate -->
@@ -19,7 +19,7 @@ dependencies, in Node.js and in the browser. Today we're releasing `@circuit/cor
 ```ts
 import { compress, decompress } from '@circuit/core';
 
-const value = compress(JSON.stringify(report)); // plain text, safe to paste anywhere
+const value = compress(JSON.stringify(report)); // a fraction of the original size
 const report2 = JSON.parse(decompress(value));
 ```
 
@@ -35,11 +35,11 @@ somewhere about which settings were used.
 
 Circuit does it in one step:
 
-- **Paste-safe output.** The default dictionary has 94 keyboard symbols. The `url-safe` one needs no
-  escaping in a URL.
-- **Self-describing values.** No side channel for "how was this compressed?".
 - **Real compression.** An LZ engine with adaptive range coding. At the default level it beats
   `gzip -9` on typical text in our tests.
+- **Self-describing values.** No side channel for "how was this compressed?".
+- **Binary or text output.** Compact binary for files, or plain keyboard symbols when the value has
+  to live in a text field or a URL.
 - **Streams for big files.** Gigabytes with flat memory, using standard Web Streams.
 - **Friendly errors.** Each error has a stable code and a message saying what to do.
 - **Zero dependencies.** Written from scratch in TypeScript: no native modules, no WebAssembly.
@@ -51,7 +51,7 @@ npm install -g @circuit/cli
 
 circuit compress backup.sql          # → backup.sql.circuit, streamed, any size
 circuit decompress backup.sql.circuit
-circuit compress --value "some text" # → a value you can paste
+circuit compress --value "some text" # → a short text value
 ```
 
 It never overwrites a file without `--force` and never leaves half-written files behind.

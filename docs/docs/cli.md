@@ -38,7 +38,7 @@ Run `circuit help <command>` (or `circuit <command> --help`) any time for the op
 
 ```text
 circuit compress <file> [<file>…]   Each file → <file>.circuit (the original is kept)
-circuit compress --value "<text>"   Prints a short text value you can paste anywhere
+circuit compress --value "<text>"   Prints the compressed value as text
 <command> | circuit compress        Compresses piped data to stdout
 ```
 
@@ -56,7 +56,7 @@ circuit compress --value "<text>"   Prints a short text value you can paste anyw
 
 | Option                    | What it does                                                                                                   |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `-t, --text`              | Write a text value (letters, digits and symbols): safe to paste, email or store in a text field. Default for `--value`. |
+| `-t, --text`              | Write a text value (letters, digits and symbols): safe to store in a text field, JSON or an email. Default for `--value`. |
 | `-b, --binary`            | Write compact binary (about 18% smaller than text). Default for files and pipes, and streamed, so files of any size work. |
 | `-d, --dictionary <name>` | Symbols for text output: `default` (94 symbols) or `url-safe` (66 symbols, nothing to escape in a URL). Implies `--text`. |
 

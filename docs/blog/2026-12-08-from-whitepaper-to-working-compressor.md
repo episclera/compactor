@@ -44,7 +44,7 @@ job: **writing bytes as symbols.** Divide a number by 94 again and again, and ea
 digit in base 94, one of 94 keyboard symbols. Multiply back and you get the bytes. It's lossless and
 nearly perfectly efficient: Circuit packs 9 bytes into 11 symbols.
 
-That became the last step of Circuit's pipeline. It's why its values are plain text you can paste
+That became the last step of Circuit's pipeline. It's why its values are plain text you can store
 anywhere, and why the "dictionary" from the whitepaper is still at the heart of the library: the
 English alphabet, digits and keyboard symbols.
 
