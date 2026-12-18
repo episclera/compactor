@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import clsx from 'clsx';
 import styles from './TeamGrid.module.css';
 
 type Member = {
@@ -21,10 +20,10 @@ const team: Member[] = [
   },
 ];
 
-/** `centered` lays the cards out from the middle (home page) instead of from the left. */
-export function TeamGrid({ centered = false }: { centered?: boolean }): ReactNode {
+/** The member cards, centred in their container however many there are. */
+export function TeamGrid(): ReactNode {
   return (
-    <div className={clsx(styles.grid, centered && styles.centered)}>
+    <div className={styles.grid}>
       {team.map((m) => (
         <div key={m.name} className={styles.card}>
           <div className={styles.avatar} aria-hidden>
