@@ -1,0 +1,232 @@
+/**
+ * Circuit docs theme. The design tokens (`--cc-*`) are defined here, once per colour mode, and the
+ * Infima variables Docusaurus reads are mapped onto them. Change a colour here and the whole site
+ * follows.
+ *
+ * Palette: "circuit board" — a deep teal for traces and interactive text, copper for nodes and
+ * accents, on cool neutral surfaces.
+ */
+
+:root {
+  /* Brand. */
+  --cc-color-brand: #0f9b8e; /* trace teal */
+  --cc-color-brand-strong: #0b6f66; /* links/text on light surfaces */
+  --cc-color-accent: #d9822b; /* copper nodes */
+  --cc-color-on-brand: #ffffff;
+
+  /* Neutral surfaces. */
+  --cc-color-bg: #f5f8f9;
+  --cc-color-surface: #ffffff;
+  --cc-color-surface-alt: #eaf0f2;
+  --cc-color-border: #d6e0e3;
+  --cc-color-text: #14232b;
+  --cc-color-text-muted: #4f6470;
+
+  /* Semantic text colours for admonition headings. */
+  --cc-color-info-text: #1d5fa8;
+  --cc-color-warning-text: #a35a0f;
+  --cc-color-danger-text: #b42323;
+
+  /* Shape, depth, type, motion. */
+  --cc-radius-sm: 6px;
+  --cc-radius-md: 10px;
+  --cc-radius-lg: 16px;
+  --cc-radius-pill: 999px;
+  --cc-shadow-sm: 0 1px 2px rgba(15, 35, 45, 0.06), 0 1px 3px rgba(15, 35, 45, 0.06);
+  --cc-shadow-md: 0 2px 6px rgba(15, 35, 45, 0.07), 0 6px 16px rgba(15, 35, 45, 0.06);
+  --cc-shadow-lg: 0 8px 24px rgba(15, 35, 45, 0.1), 0 16px 40px rgba(15, 35, 45, 0.08);
+  --cc-font-body:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --cc-font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --cc-motion-fast: 120ms;
+  --cc-motion-slow: 240ms;
+}
+
+[data-theme='dark'] {
+  --cc-color-brand: #2cc4b3;
+  --cc-color-brand-strong: #5fd9cb;
+  --cc-color-accent: #f0a057;
+  --cc-color-on-brand: #06201d;
+
+  --cc-color-bg: #0b141a;
+  --cc-color-surface: #111d25;
+  --cc-color-surface-alt: #172731;
+  --cc-color-border: #233843;
+  --cc-color-text: #e3edf0;
+  --cc-color-text-muted: #9ab0ba;
+
+  --cc-color-info-text: #7fb6f2;
+  --cc-color-warning-text: #f2b070;
+  --cc-color-danger-text: #f28b8b;
+
+  --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cc-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --cc-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+:root,
+[data-theme='dark'] {
+  --ifm-color-primary: var(--cc-color-brand-strong);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--cc-color-brand-strong) 90%, black);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--cc-color-brand-strong) 82%, black);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--cc-color-brand-strong) 68%, black);
+  --ifm-color-primary-light: color-mix(in srgb, var(--cc-color-brand-strong) 80%, white);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--cc-color-brand-strong) 68%, white);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--cc-color-brand-strong) 45%, white);
+  --ifm-button-color: var(--cc-color-on-brand);
+
+  --ifm-background-color: var(--cc-color-bg);
+  --ifm-background-surface-color: var(--cc-color-surface);
+  --ifm-font-color-base: var(--cc-color-text);
+  --ifm-code-background: var(--cc-color-surface-alt);
+  --ifm-color-emphasis-300: var(--cc-color-border);
+
+  --ifm-global-radius: var(--cc-radius-md);
+  --ifm-card-border-radius: var(--cc-radius-lg);
+  --ifm-button-border-radius: var(--cc-radius-md);
+  --ifm-code-border-radius: var(--cc-radius-sm);
+  --ifm-global-shadow-lw: var(--cc-shadow-sm);
+  --ifm-global-shadow-md: var(--cc-shadow-md);
+  --ifm-global-shadow-tl: var(--cc-shadow-lg);
+
+  --ifm-font-family-base: var(--cc-font-body);
+  --ifm-font-family-monospace: var(--cc-font-mono);
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 700;
+  --ifm-spacing-horizontal: 1.25rem;
+  --ifm-navbar-height: 4rem;
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: color-mix(in srgb, var(--cc-color-brand) 15%, transparent);
+
+  --ifm-transition-fast: var(--cc-motion-fast);
+  --ifm-transition-slow: var(--cc-motion-slow);
+}
+
+/* Opaque navbar with a soft shadow. */
+.navbar,
+.navbar-sidebar,
+.navbar-sidebar__backdrop {
+  background-color: var(--ifm-background-surface-color);
+}
+.navbar {
+  box-shadow: var(--ifm-global-shadow-lw);
+  border-bottom: none;
+}
+@media (min-width: 997px) {
+  .navbar__brand {
+    margin-right: 1rem;
+  }
+  .navbar__items--right > .navbar__item:last-child {
+    margin-left: 0.75rem;
+  }
+}
+.navbar__title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons, cards and code: rounded, soft depth. */
+.button {
+  box-shadow: var(--ifm-global-shadow-lw);
+  transition:
+    transform var(--ifm-transition-fast) ease,
+    box-shadow var(--ifm-transition-fast) ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+.card {
+  box-shadow: var(--ifm-global-shadow-md);
+  border: none;
+  border-radius: var(--ifm-card-border-radius);
+}
+.theme-code-block,
+pre[class*='language-'] {
+  border-radius: var(--cc-radius-md);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+/* Admonitions: a plain surface banner; only the heading takes the semantic colour. */
+.theme-admonition {
+  --ifm-alert-background-color: var(--ifm-background-surface-color);
+  --ifm-alert-background-color-highlight: rgba(0, 0, 0, 0);
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 3px solid var(--cc-color-brand);
+  border-radius: var(--cc-radius-md);
+  box-shadow: var(--ifm-global-shadow-lw);
+  color: var(--ifm-color-content);
+}
+.theme-admonition > div:first-child {
+  color: var(--ifm-color-emphasis-800);
+}
+.theme-admonition-info > div:first-child,
+.theme-admonition-tip > div:first-child {
+  color: var(--cc-color-info-text);
+}
+.theme-admonition-warning,
+.theme-admonition-caution {
+  border-left-color: var(--cc-color-accent);
+}
+.theme-admonition-warning > div:first-child,
+.theme-admonition-caution > div:first-child {
+  color: var(--cc-color-warning-text);
+}
+.theme-admonition-danger {
+  border-left-color: var(--cc-color-danger-text);
+}
+.theme-admonition-danger > div:first-child {
+  color: var(--cc-color-danger-text);
+}
+
+/* Footer and sidebar polish. */
+.footer--light {
+  background-color: var(--cc-color-surface);
+  border-top: 1px solid var(--cc-color-border);
+}
+.menu__link {
+  border-radius: 8px;
+}
+.menu__link--active {
+  font-weight: 600;
+}
+.menu__link--active:not(.menu__link--sublist),
+.table-of-contents__link--active,
+.table-of-contents__link:hover,
+.pagination-nav__link .pagination-nav__label {
+  color: var(--ifm-color-primary);
+}
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+}
+.markdown a,
+article a:not(.card):not(.button):not(.pagination-nav__link),
+.breadcrumbs__link {
+  color: var(--ifm-color-primary);
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: transparent;
+  font-weight: 600;
+}
+
+/* Tables: full width, quiet header. */
+.markdown table {
+  display: table;
+  width: 100%;
+}
+.markdown table thead tr {
+  background: var(--cc-color-surface-alt);
+}
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
