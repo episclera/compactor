@@ -95,11 +95,21 @@
 .section {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 4rem 1.25rem;
+  padding: 2.5rem 1.25rem;
 }
 
 .sectionTight {
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+/* A closing line under a section's content (links, a call to contribute) sits close to it. */
+.section > .sectionLead:last-child {
+  margin: 1.25rem auto 0;
+}
+
+/* …unless it is the section's only text, right under the title. */
+.section > .sectionTitle + .sectionLead:last-child {
+  margin: 0 auto;
 }
 
 .sectionTitle {
@@ -114,7 +124,7 @@
   text-align: center;
   opacity: 0.75;
   max-width: 40rem;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 1.75rem;
 }
 
 .featureGrid {

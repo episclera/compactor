@@ -54,16 +54,13 @@ const FEATURES: { icon: string; title: string; body: ReactNode; to: string; cta:
   },
 ];
 
-const QUICK_START = `import { compress, decompress, createCompressStream } from '@circuit/core';
+const QUICK_START = `import { compress, decompress } from '@circuit/core';
 
 // Compress any string (or Uint8Array) into plain keyboard symbols.
 const value = compress(JSON.stringify(report)); // 'C9Gf…'
 
 // Restore it: the value says how it was made.
-const restored = JSON.parse(decompress(value));
-
-// Big files: stream them with flat memory.
-await file.stream().pipeThrough(createCompressStream()).pipeTo(destination);`;
+const restored = JSON.parse(decompress(value));`;
 
 const CLI = `# npm install -g @circuit/cli
 
@@ -72,8 +69,8 @@ words.txt → words.txt.circuit  2.4 MB → 735 KB (30.2%)  431 ms
 
 $ circuit decompress words.txt.circuit -o restored.txt
 
-$ circuit compress --value "hello hello hello hello"
-C8^~in~Y{&K)7Nw![Rh|;pM00`;
+$ circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+C8}nT)rh144B9lL(E@8U^0jp;x]#`;
 
 export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
