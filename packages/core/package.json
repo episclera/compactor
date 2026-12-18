@@ -1,16 +1,16 @@
 {
-  "name": "@circuit/core",
+  "name": "@compactor/core",
   "version": "0.0.0",
   "description": "Compress your data and save space.",
   "license": "MIT",
-  "homepage": "https://github.com/episclera/circuit#readme",
+  "homepage": "https://github.com/episclera/compactor#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/episclera/circuit.git",
+    "url": "git+https://github.com/episclera/compactor.git",
     "directory": "packages/core"
   },
   "bugs": {
-    "url": "https://github.com/episclera/circuit/issues"
+    "url": "https://github.com/episclera/compactor/issues"
   },
   "keywords": [
     "compression",
@@ -53,6 +53,6 @@
     "test": "node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
-    "@circuit/eslint-config": "*"
+    "@compactor/eslint-config": "*"
   }
 }

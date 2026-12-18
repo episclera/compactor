@@ -1,4 +1,4 @@
-import { CircuitError } from '../errors/circuit-error.ts';
+import { CompactorError } from '../errors/compactor-error.ts';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -10,7 +10,7 @@ const decoder = new TextDecoder('utf-8', { fatal: true });
 export function utf8Encode(text: string): Uint8Array {
   if (!text.isWellFormed()) {
     const index = findLoneSurrogate(text);
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_INPUT',
       `The input string has a broken character at index ${index} (a lone UTF-16 surrogate, ` +
         `usually an emoji or symbol cut in half). It can't be stored losslessly as text. ` +
@@ -24,7 +24,7 @@ export function utf8Decode(bytes: Uint8Array): string {
   try {
     return decoder.decode(bytes);
   } catch (cause) {
-    throw new CircuitError(
+    throw new CompactorError(
       'CORRUPT_DATA',
       'The value decompressed, but the result is not valid text, so the value is damaged.',
       { cause },

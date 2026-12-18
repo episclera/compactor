@@ -14,7 +14,7 @@ export function randomBytes(length: number, seed = 1): Uint8Array {
 /** English-like text with plenty of repetition at several distances. */
 export function sampleText(words: number, seed = 7): string {
   const vocabulary = [
-    'circuit',
+    'compactor',
     'the',
     'compress',
     'value',

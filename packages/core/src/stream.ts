@@ -21,7 +21,7 @@ import {
   type Kind,
   type Preamble,
 } from './container/container.ts';
-import { CircuitError } from './errors/circuit-error.ts';
+import { CompactorError } from './errors/compactor-error.ts';
 import {
   assertOptionsObject,
   resolveChecksum,
@@ -35,7 +35,7 @@ import { utf8Encode } from './util/utf8.ts';
 /**
  * A TransformStream that compresses whatever flows through it, for values too large to hold in
  * memory. Input is cut into 8 MiB blocks compressed one at a time, so memory stays flat however
- * large the input is. The output is a regular Circuit value: `createDecompressStream()` streams it
+ * large the input is. The output is a regular Compactor value: `createDecompressStream()` streams it
  * back, and `decompress()` reads it too.
  *
  * Write strings or Uint8Arrays (not both). A stream of strings decompresses back to a string with
@@ -68,7 +68,7 @@ export function createCompressStream(
       kind = chunkKind;
       controller.enqueue(new Uint8Array([preambleByte(kind, METHOD_BLOCKS, checksum)]));
     } else if (kind !== chunkKind) {
-      throw new CircuitError(
+      throw new CompactorError(
         'INVALID_INPUT',
         `A compress stream takes either strings or Uint8Arrays, not both: it started with ` +
           `${kind === KIND_TEXT ? 'strings' : 'Uint8Arrays'} and then received ` +
@@ -87,7 +87,7 @@ export function createCompressStream(
         start(controller, KIND_BYTES);
         bytes = chunk;
       } else {
-        throw new CircuitError(
+        throw new CompactorError(
           'INVALID_INPUT',
           `A compress stream takes strings or Uint8Arrays, but received ${describeType(chunk)}.`,
         );
@@ -122,7 +122,7 @@ export function createCompressStream(
 }
 
 /**
- * A TransformStream that restores any Circuit value in binary form: streamed values are restored
+ * A TransformStream that restores any Compactor value in binary form: streamed values are restored
  * block by block with flat memory; single-shot values (`compress(…, { output: 'bytes' })`) are
  * collected and restored at the end. Always emits Uint8Arrays — pipe through `TextDecoderStream`
  * for text.
@@ -142,7 +142,7 @@ export function createDecompressStream(
   return new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
       if (!(chunk instanceof Uint8Array)) {
-        throw new CircuitError(
+        throw new CompactorError(
           'NOT_COMPRESSED',
           `A decompress stream takes Uint8Arrays, but received ${describeType(chunk)}. Text ` +
             `values are decompressed with decompress().`,
@@ -182,7 +182,7 @@ export function createDecompressStream(
       }
     },
     flush(controller) {
-      if (!preamble) throw new CircuitError('NOT_COMPRESSED', 'The compressed stream is empty.');
+      if (!preamble) throw new CompactorError('NOT_COMPRESSED', 'The compressed stream is empty.');
       if (preamble.method === METHOD_BLOCKS) {
         if (!finished) throw truncated();
         return;

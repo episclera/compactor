@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { DICTIONARIES, getDictionaryTable } from '../dictionary/dictionary.ts';
-import { isCircuitError } from '../errors/circuit-error.ts';
+import { isCompactorError } from '../errors/compactor-error.ts';
 import { randomBytes } from '../test-utils/data.ts';
 import { decodeBaseN, encodeBaseN, getLayout } from './base-n.ts';
 
@@ -53,7 +53,7 @@ describe('encodeBaseN / decodeBaseN', () => {
     const broken = text.slice(0, 5) + '!' + text.slice(6);
     assert.throws(
       () => decodeBaseN(broken, urlTable),
-      (error) => isCircuitError(error, 'INVALID_CHARACTER') && /position 6/.test(error.message),
+      (error) => isCompactorError(error, 'INVALID_CHARACTER') && /position 6/.test(error.message),
     );
   });
 
@@ -61,7 +61,7 @@ describe('encodeBaseN / decodeBaseN', () => {
     const text = encodeBaseN(randomBytes(9), defaultTable); // one full chunk of 11
     assert.throws(
       () => decodeBaseN(text + '0', defaultTable),
-      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+      (e) => isCompactorError(e, 'CORRUPT_DATA'),
     );
   });
 
@@ -69,7 +69,7 @@ describe('encodeBaseN / decodeBaseN', () => {
     const top = DICTIONARIES.default.symbols.at(-1)!;
     assert.throws(
       () => decodeBaseN(top.repeat(11), defaultTable),
-      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+      (e) => isCompactorError(e, 'CORRUPT_DATA'),
     );
   });
 });

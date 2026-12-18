@@ -1,5 +1,5 @@
 import { LEN_LOW_SYMBOLS, LEN_MID_SYMBOLS, MIN_MATCH } from '../constants/index.ts';
-import { CircuitError } from '../errors/circuit-error.ts';
+import { CompactorError } from '../errors/compactor-error.ts';
 import {
   ALIGN_BITS,
   END_POS_MODEL_INDEX,
@@ -30,7 +30,7 @@ export function lzDecompress(payload: Uint8Array, outputLength: number): Uint8Ar
   try {
     out = new Uint8Array(outputLength);
   } catch (cause) {
-    throw new CircuitError(
+    throw new CompactorError(
       'OUTPUT_TOO_LARGE',
       'This value restores to more data than fits in memory here. Decompress it as a stream with ' +
         'createDecompressStream(), or on a machine with more memory.',
@@ -119,8 +119,8 @@ function decodeDistance(rc: RangeDecoder, model: Model, lengthState: number): nu
   return base + high * (1 << ALIGN_BITS) + rc.decodeReverseTree(model.align, 0, ALIGN_BITS);
 }
 
-function damaged(): CircuitError {
-  return new CircuitError(
+function damaged(): CompactorError {
+  return new CompactorError(
     'CORRUPT_DATA',
     'The compressed value is damaged and cannot be restored: its contents are inconsistent. ' +
       'Make sure the whole value was copied exactly, with nothing added or cut off.',

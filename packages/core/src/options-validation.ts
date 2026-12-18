@@ -1,5 +1,5 @@
 import { MAX_LEVEL, MIN_LEVEL } from './constants/index.ts';
-import { CircuitError } from './errors/circuit-error.ts';
+import { CompactorError } from './errors/compactor-error.ts';
 import type { DecompressOptions } from './options.ts';
 import { describeType } from './util/describe.ts';
 
@@ -11,7 +11,7 @@ export function assertOptionsObject(
   known: readonly string[],
 ): void {
   if (typeof options !== 'object' || options === null || Array.isArray(options)) {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `The options of ${method}() must be an object, but received ${describeType(options)}.`,
     );
@@ -19,7 +19,7 @@ export function assertOptionsObject(
   for (const key of Object.keys(options)) {
     if (!known.includes(key)) {
       const list = known.map((name) => `\`${name}\``).join(', ');
-      throw new CircuitError(
+      throw new CompactorError(
         'INVALID_OPTION',
         `Unknown option \`${key}\` for ${method}(). Valid options: ${list}.`,
       );
@@ -34,7 +34,7 @@ export function resolveLevel(level: unknown): number {
     level < MIN_LEVEL ||
     level > MAX_LEVEL
   ) {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `Option \`level\` must be a whole number from ${MIN_LEVEL} (fastest) to ${MAX_LEVEL} ` +
         `(smallest), but received ${formatValue(level)}.`,
@@ -45,7 +45,7 @@ export function resolveLevel(level: unknown): number {
 
 export function resolveChecksum(checksum: unknown): boolean {
   if (typeof checksum !== 'boolean') {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `Option \`checksum\` must be true or false, but received ${formatValue(checksum)}.`,
     );
@@ -58,7 +58,7 @@ export function resolveMaxOutputBytes(options: DecompressOptions, method: string
   const { maxOutputBytes } = options;
   if (maxOutputBytes === undefined) return Infinity;
   if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 0) {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `Option \`maxOutputBytes\` must be a whole number of bytes (0 or more), but received ` +
         `${formatValue(maxOutputBytes)}.`,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { isCircuitError } from '../errors/circuit-error.ts';
+import { isCompactorError } from '../errors/compactor-error.ts';
 import { DICTIONARIES, dictionaryForMarker, resolveDictionary } from './dictionary.ts';
 
 describe('dictionaries', () => {
@@ -35,7 +35,7 @@ describe('dictionaries', () => {
   it('explains an unknown dictionary name', () => {
     assert.throws(
       () => resolveDictionary('base64'),
-      (e) => isCircuitError(e, 'INVALID_OPTION') && /'default' or 'url-safe'/.test(e.message),
+      (e) => isCompactorError(e, 'INVALID_OPTION') && /'default' or 'url-safe'/.test(e.message),
     );
   });
 });

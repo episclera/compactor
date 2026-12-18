@@ -1,8 +1,8 @@
-import { CircuitError } from '../errors/circuit-error.ts';
+import { CompactorError } from '../errors/compactor-error.ts';
 import { describeType } from '../util/describe.ts';
 
 /**
- * The Circuit dictionary: the fixed, ordered list of symbols a compressed value is written in.
+ * The Compactor dictionary: the fixed, ordered list of symbols a compressed value is written in.
  * A symbol's position is the number it stands for, so the order is part of the format and never
  * changes. New dictionaries may be added; existing ones are frozen.
  */
@@ -76,7 +76,7 @@ export function resolveDictionary(name: unknown): Dictionary {
     .map((key) => `'${key}'`)
     .join(' or ');
   const got = typeof name === 'string' ? `'${name}'` : describeType(name);
-  throw new CircuitError(
+  throw new CompactorError(
     'INVALID_OPTION',
     `Option \`dictionary\` must be ${known}, but received ${got}.`,
   );

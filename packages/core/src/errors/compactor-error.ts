@@ -2,14 +2,14 @@
  * What went wrong, as a stable machine-readable code. The message is for humans and may change
  * between versions; branch on `code`.
  */
-export type CircuitErrorCode =
+export type CompactorErrorCode =
   /** `compress()` got something it can't compress (not a string or Uint8Array, or a broken string). */
   | 'INVALID_INPUT'
   /** An option has the wrong type or is out of range. */
   | 'INVALID_OPTION'
-  /** The value isn't a Circuit value: wrong type, empty, or an unknown first character/byte. */
+  /** The value isn't a Compactor value: wrong type, empty, or an unknown first character/byte. */
   | 'NOT_COMPRESSED'
-  /** The value was made by a newer version of Circuit than the one installed. */
+  /** The value was made by a newer version of Compactor than the one installed. */
   | 'UNSUPPORTED_FORMAT'
   /** The text contains a character that isn't in its dictionary. */
   | 'INVALID_CHARACTER'
@@ -20,20 +20,23 @@ export type CircuitErrorCode =
   /** The value would decompress to more bytes than `maxOutputBytes` allows. */
   | 'OUTPUT_TOO_LARGE';
 
-/** The only error type Circuit throws. */
-export class CircuitError extends Error {
-  readonly code: CircuitErrorCode;
+/** The only error type Compactor throws. */
+export class CompactorError extends Error {
+  readonly code: CompactorErrorCode;
 
-  constructor(code: CircuitErrorCode, message: string, options?: { cause?: unknown }) {
+  constructor(code: CompactorErrorCode, message: string, options?: { cause?: unknown }) {
     super(message, options);
-    this.name = 'CircuitError';
+    this.name = 'CompactorError';
     this.code = code;
   }
 }
 
-/** Is `error` a CircuitError (optionally with a given code)? Works across package copies. */
-export function isCircuitError(error: unknown, code?: CircuitErrorCode): error is CircuitError {
-  if (!(error instanceof Error) || error.name !== 'CircuitError') return false;
+/** Is `error` a CompactorError (optionally with a given code)? Works across package copies. */
+export function isCompactorError(
+  error: unknown,
+  code?: CompactorErrorCode,
+): error is CompactorError {
+  if (!(error instanceof Error) || error.name !== 'CompactorError') return false;
   const actual = (error as { code?: unknown }).code;
   return typeof actual === 'string' && (code === undefined || actual === code);
 }

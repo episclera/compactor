@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import circuit, {
-  CircuitError,
+import compactor, {
+  CompactorError,
   compress,
   decompress,
   DICTIONARIES,
   inspect,
-  isCircuitError,
-  type CircuitErrorCode,
+  isCompactorError,
+  type CompactorErrorCode,
 } from './index.ts';
 import { randomBytes, sampleText } from './test-utils/data.ts';
 
-function throwsCode(fn: () => unknown, code: CircuitErrorCode, message?: RegExp): void {
+function throwsCode(fn: () => unknown, code: CompactorErrorCode, message?: RegExp): void {
   assert.throws(fn, (error) => {
-    assert.ok(error instanceof CircuitError, `expected CircuitError, got ${String(error)}`);
+    assert.ok(error instanceof CompactorError, `expected CompactorError, got ${String(error)}`);
     assert.equal(error.code, code, error.message);
     if (message) assert.match(error.message, message);
     return true;
@@ -22,8 +22,8 @@ function throwsCode(fn: () => unknown, code: CircuitErrorCode, message?: RegExp)
 
 describe('compress / decompress', () => {
   it('round-trips the README example', () => {
-    const packed = circuit.compress('ABCD');
-    assert.equal(circuit.decompress(packed), 'ABCD');
+    const packed = compactor.compress('ABCD');
+    assert.equal(compactor.decompress(packed), 'ABCD');
   });
 
   it('round-trips all kinds of text', () => {
@@ -161,7 +161,7 @@ describe('friendly errors', () => {
     throwsCode(() => decompress(compress('x'), { maxOutputBytes: -1 }), 'INVALID_OPTION');
   });
 
-  it('recognises values that are not Circuit values', () => {
+  it('recognises values that are not Compactor values', () => {
     throwsCode(() => decompress(''), 'NOT_COMPRESSED', /empty/);
     throwsCode(() => decompress('hello world'), 'NOT_COMPRESSED', /starts with 'h'/);
     throwsCode(() => decompress(123 as never), 'NOT_COMPRESSED', /received a number/);
@@ -186,7 +186,7 @@ describe('friendly errors', () => {
         decompress(packed.slice(0, cut));
         assert.fail('expected an error');
       } catch (error) {
-        assert.ok(isCircuitError(error));
+        assert.ok(isCompactorError(error));
         codes.push(error.code);
       }
     }
@@ -205,11 +205,11 @@ describe('friendly errors', () => {
     throwsCode(() => decompress(packed, { maxOutputBytes: 1024 }), 'OUTPUT_TOO_LARGE', /977 KB/);
   });
 
-  it('is recognisable with isCircuitError', () => {
-    const error = new CircuitError('CORRUPT_DATA', 'x');
-    assert.ok(isCircuitError(error));
-    assert.ok(isCircuitError(error, 'CORRUPT_DATA'));
-    assert.ok(!isCircuitError(error, 'NOT_COMPRESSED'));
-    assert.ok(!isCircuitError(new Error('x')));
+  it('is recognisable with isCompactorError', () => {
+    const error = new CompactorError('CORRUPT_DATA', 'x');
+    assert.ok(isCompactorError(error));
+    assert.ok(isCompactorError(error, 'CORRUPT_DATA'));
+    assert.ok(!isCompactorError(error, 'NOT_COMPRESSED'));
+    assert.ok(!isCompactorError(new Error('x')));
   });
 });

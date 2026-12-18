@@ -1,10 +1,10 @@
 import { MAX_CHUNK_BYTES, STRING_BUILD_SLICE } from '../constants/index.ts';
 import type { DictionaryTable } from '../dictionary/dictionary.ts';
-import { CircuitError } from '../errors/circuit-error.ts';
+import { CompactorError } from '../errors/compactor-error.ts';
 import { describeChar } from '../util/describe.ts';
 
 /**
- * Bytes ↔ dictionary symbols — the "math formula" of the Circuit whitepaper.
+ * Bytes ↔ dictionary symbols — the "math formula" of the Compactor whitepaper.
  *
  * The bytes are cut into fixed chunks of k bytes. Each chunk is a number below 256^k, written in
  * base N (the dictionary size) by dividing it by N again and again: every remainder is one symbol,
@@ -110,7 +110,7 @@ export function decodeBaseN(text: string, table: DictionaryTable, offset = 0): U
   const tailDigits = length - fullChunks * chunkDigits;
   const tailBytes = tailDigits === 0 ? 0 : (bytesForDigits[tailDigits] ?? -1);
   if (tailBytes < 0) {
-    throw new CircuitError(
+    throw new CompactorError(
       'CORRUPT_DATA',
       `The compressed value has an impossible length (${text.length} characters), so part of ` +
         `it is missing or extra characters were added. Make sure the whole value was copied.`,
@@ -137,7 +137,7 @@ export function decodeBaseN(text: string, table: DictionaryTable, offset = 0): U
         carry = value >>> 8;
       }
       if (carry !== 0) {
-        throw new CircuitError(
+        throw new CompactorError(
           'CORRUPT_DATA',
           `The compressed value is damaged near character ${start + 1}: those characters ` +
             `don't form a valid value. Make sure it was copied exactly.`,
@@ -150,13 +150,13 @@ export function decodeBaseN(text: string, table: DictionaryTable, offset = 0): U
   return out;
 }
 
-function invalidCharacter(text: string, position: number, table: DictionaryTable): CircuitError {
+function invalidCharacter(text: string, position: number, table: DictionaryTable): CompactorError {
   const char = String.fromCodePoint(text.codePointAt(position) ?? 0);
   const { name } = table.dictionary;
   const whitespace = /\s/.test(char)
     ? ' Remove any spaces or line breaks that were added around or inside it.'
     : ' It may have been changed by an editor, an encoder (URL/HTML escaping) or a font.';
-  return new CircuitError(
+  return new CompactorError(
     'INVALID_CHARACTER',
     `Unexpected character ${describeChar(char)} at position ${position + 1}. This value uses ` +
       `the '${name}' dictionary, which doesn't contain that character.${whitespace}`,

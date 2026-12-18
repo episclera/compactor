@@ -14,7 +14,7 @@ import {
 } from '../constants/index.ts';
 import { lzCompress } from '../engine/lz-encoder.ts';
 import { lzDecompress } from '../engine/lz-decoder.ts';
-import { CircuitError } from '../errors/circuit-error.ts';
+import { CompactorError } from '../errors/compactor-error.ts';
 import { formatBytes } from '../util/describe.ts';
 import { crc32 } from './crc32.ts';
 import { readVarint, varintSize, writeVarint } from './varint.ts';
@@ -117,30 +117,30 @@ export const END_OF_BLOCKS = new Uint8Array([0]);
 
 export function readPreamble(bytes: Uint8Array): Preamble {
   if (bytes.length === 0) {
-    throw new CircuitError('NOT_COMPRESSED', 'The compressed value is empty.');
+    throw new CompactorError('NOT_COMPRESSED', 'The compressed value is empty.');
   }
   const first = bytes[0]!;
   const version = first >>> 4;
   if (version === 0) {
-    throw new CircuitError(
+    throw new CompactorError(
       'NOT_COMPRESSED',
-      `This is not a Circuit value (it doesn't start with a Circuit header), or its beginning ` +
+      `This is not a Compactor value (it doesn't start with a Compactor header), or its beginning ` +
         `is damaged.`,
     );
   }
   if (version > FORMAT_VERSION) {
-    throw new CircuitError(
+    throw new CompactorError(
       'UNSUPPORTED_FORMAT',
-      `This value says it was made by a newer version of Circuit (format ${version}; this ` +
-        `version reads up to format ${FORMAT_VERSION}). Upgrade @circuit/core to decompress it. ` +
+      `This value says it was made by a newer version of Compactor (format ${version}; this ` +
+        `version reads up to format ${FORMAT_VERSION}). Upgrade @compactor/core to decompress it. ` +
         `If it was made by this same version, the value is damaged or incomplete instead.`,
     );
   }
   const method = (first >>> 1) & 0b11;
   if (method !== METHOD_STORED && method !== METHOD_LZ && method !== METHOD_BLOCKS) {
-    throw new CircuitError(
+    throw new CompactorError(
       'UNSUPPORTED_FORMAT',
-      `This value uses compression method ${method}, which this version of Circuit doesn't ` +
+      `This value uses compression method ${method}, which this version of Compactor doesn't ` +
         `know. It was made by a newer version, or it is damaged.`,
     );
   }
@@ -236,7 +236,7 @@ export function decodeBlock(
     // A forged header can claim any size; refuse one the payload could never produce before
     // allocating memory for it.
     if (originalLength > payload.length * MAX_LZ_EXPANSION + LZ_EXPANSION_SLACK) {
-      throw new CircuitError(
+      throw new CompactorError(
         'CORRUPT_DATA',
         `The compressed value claims to restore to ${formatBytes(originalLength)}, which its ` +
           `${formatBytes(payload.length)} of data could never hold, so it is damaged or forged.`,
@@ -245,7 +245,7 @@ export function decodeBlock(
     data = lzDecompress(payload, originalLength);
   }
   if (checksum !== undefined && crc32(data) !== checksum) {
-    throw new CircuitError(
+    throw new CompactorError(
       'CHECKSUM_MISMATCH',
       `The value decompressed, but the result doesn't match the checksum stored in it, so the ` +
         `value was altered or damaged. Make sure it was copied exactly.`,
@@ -319,7 +319,7 @@ export function originalSize(bytes: Uint8Array): number {
 
 export function assertWithinLimit(total: number, maxOutputBytes: number): void {
   if (total > maxOutputBytes) {
-    throw new CircuitError(
+    throw new CompactorError(
       'OUTPUT_TOO_LARGE',
       `This value would decompress to ${formatBytes(total)}, ` +
         `more than the ${formatBytes(maxOutputBytes)} allowed by \`maxOutputBytes\`. Raise the ` +
@@ -339,16 +339,16 @@ export function concat(chunks: readonly Uint8Array[], total: number): Uint8Array
   return out;
 }
 
-export function truncated(): CircuitError {
-  return new CircuitError(
+export function truncated(): CompactorError {
+  return new CompactorError(
     'CORRUPT_DATA',
     'The compressed value is incomplete: it ends before all of its data. Make sure the whole ' +
       'value was copied, with nothing cut off.',
   );
 }
 
-export function trailingData(): CircuitError {
-  return new CircuitError(
+export function trailingData(): CompactorError {
+  return new CompactorError(
     'CORRUPT_DATA',
     'The compressed value has extra data after its end. Two values may have been joined ' +
       'together, or something was appended to it.',
@@ -356,7 +356,7 @@ export function trailingData(): CircuitError {
 }
 
 function throwDamaged(): never {
-  throw new CircuitError(
+  throw new CompactorError(
     'CORRUPT_DATA',
     'The compressed value is damaged: one of its block headers is invalid. Make sure it was ' +
       'copied exactly.',

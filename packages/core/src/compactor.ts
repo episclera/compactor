@@ -16,7 +16,7 @@ import {
   resolveDictionary,
   type Dictionary,
 } from './dictionary/dictionary.ts';
-import { CircuitError } from './errors/circuit-error.ts';
+import { CompactorError } from './errors/compactor-error.ts';
 import type {
   BytesOutputOptions,
   Compressed,
@@ -84,7 +84,7 @@ export function compress(
  * Restores the original value from anything `compress` returned. Returns a string when a string
  * was compressed and a Uint8Array when bytes were. Surrounding whitespace is ignored.
  *
- * @throws {CircuitError} with a `code` saying what's wrong when the value isn't a Circuit value,
+ * @throws {CompactorError} with a `code` saying what's wrong when the value isn't a Compactor value,
  * is damaged, or was made by a newer version.
  */
 export function decompress<T extends string | Uint8Array = string | Uint8Array>(
@@ -121,7 +121,7 @@ export function inspect(compressed: Compressed | CompressedBytes): CompressedInf
 function toPacked(value: unknown, method: string): Uint8Array {
   if (value instanceof Uint8Array) return value;
   if (typeof value !== 'string') {
-    throw new CircuitError(
+    throw new CompactorError(
       'NOT_COMPRESSED',
       `${method}() expects the string or Uint8Array returned by compress(), but received ` +
         `${describeType(value)}.`,
@@ -134,16 +134,16 @@ function toPacked(value: unknown, method: string): Uint8Array {
 
 function dictionaryOf(text: string): Dictionary {
   if (text.length === 0) {
-    throw new CircuitError('NOT_COMPRESSED', 'The compressed value is an empty string.');
+    throw new CompactorError('NOT_COMPRESSED', 'The compressed value is an empty string.');
   }
   const dictionary = dictionaryForMarker(text[0]!);
   if (dictionary) return dictionary;
   const markers = Object.values(DICTIONARIES)
     .map((d) => `'${d.marker}'`)
     .join(' or ');
-  throw new CircuitError(
+  throw new CompactorError(
     'NOT_COMPRESSED',
-    `This string is not a Circuit value: compressed values start with ${markers}, but this one ` +
+    `This string is not a Compactor value: compressed values start with ${markers}, but this one ` +
       `starts with ${describeChar(String.fromCodePoint(text.codePointAt(0)!))}. Was it already ` +
       `decompressed, or was the beginning cut off?`,
   );
@@ -161,13 +161,13 @@ function resolveCompressOptions(options: CompressOptions): CompressSettings {
   const { level = DEFAULT_LEVEL, checksum = DEFAULT_CHECKSUM, output = 'text' } = options;
 
   if (output !== 'text' && output !== 'bytes') {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `Option \`output\` must be 'text' or 'bytes', but received ${formatValue(output)}.`,
     );
   }
   if (output === 'bytes' && options.dictionary !== undefined) {
-    throw new CircuitError(
+    throw new CompactorError(
       'INVALID_OPTION',
       `Option \`dictionary\` only applies to text output, but \`output\` is 'bytes'. Remove one ` +
         `of the two.`,
@@ -177,7 +177,7 @@ function resolveCompressOptions(options: CompressOptions): CompressSettings {
   return { level: resolveLevel(level), checksum: resolveChecksum(checksum), output, dictionary };
 }
 
-function invalidInput(input: unknown): CircuitError {
+function invalidInput(input: unknown): CompactorError {
   const hint =
     input instanceof ArrayBuffer
       ? ' Wrap it first: compress(new Uint8Array(buffer)).'
@@ -188,7 +188,7 @@ function invalidInput(input: unknown): CircuitError {
           : typeof input === 'number' || typeof input === 'boolean' || typeof input === 'bigint'
             ? ' Convert it to a string first: compress(String(value)).'
             : '';
-  return new CircuitError(
+  return new CompactorError(
     'INVALID_INPUT',
     `compress() expects a string or a Uint8Array, but received ${describeType(input)}.${hint}`,
   );

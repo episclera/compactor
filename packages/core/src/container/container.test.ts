@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { KIND_BYTES, KIND_TEXT, METHOD_LZ, METHOD_STORED } from '../constants/index.ts';
-import { isCircuitError } from '../errors/circuit-error.ts';
+import { isCompactorError } from '../errors/compactor-error.ts';
 import { randomBytes } from '../test-utils/data.ts';
 import { pack, readHeader, unpack } from './container.ts';
 import { crc32 } from './crc32.ts';
@@ -62,7 +62,7 @@ describe('container', () => {
     packed[50] = packed[50]! ^ 1;
     assert.throws(
       () => unpack(packed, Infinity),
-      (e) => isCircuitError(e, 'CHECKSUM_MISMATCH'),
+      (e) => isCompactorError(e, 'CHECKSUM_MISMATCH'),
     );
   });
 
@@ -71,7 +71,8 @@ describe('container', () => {
     packed[0] = (packed[0]! & 0x0f) | 0x20;
     assert.throws(
       () => unpack(packed, Infinity),
-      (e) => isCircuitError(e, 'UNSUPPORTED_FORMAT') && /Upgrade @circuit\/core/.test(e.message),
+      (e) =>
+        isCompactorError(e, 'UNSUPPORTED_FORMAT') && /Upgrade @compactor\/core/.test(e.message),
     );
   });
 
@@ -79,7 +80,7 @@ describe('container', () => {
     const packed = pack(new Uint8Array(5000), KIND_BYTES, options);
     assert.throws(
       () => unpack(packed, 4999),
-      (e) => isCircuitError(e, 'OUTPUT_TOO_LARGE'),
+      (e) => isCompactorError(e, 'OUTPUT_TOO_LARGE'),
     );
     assert.equal(unpack(packed, 5000).data.length, 5000);
   });
@@ -89,7 +90,7 @@ describe('container', () => {
     for (const length of [1, 3, 50]) {
       assert.throws(
         () => unpack(packed.subarray(0, length), Infinity),
-        (e) => isCircuitError(e, 'CORRUPT_DATA'),
+        (e) => isCompactorError(e, 'CORRUPT_DATA'),
       );
     }
   });
@@ -108,7 +109,7 @@ describe('container hardening against forged values', () => {
     body.set(payload, end + 4);
     assert.throws(
       () => unpack(body, Infinity),
-      (e) => isCircuitError(e, 'CORRUPT_DATA') && /could never hold/.test(e.message),
+      (e) => isCompactorError(e, 'CORRUPT_DATA') && /could never hold/.test(e.message),
     );
   });
 
@@ -120,14 +121,14 @@ describe('container hardening against forged values', () => {
     bytes[end] = 0;
     assert.throws(
       () => unpack(bytes.subarray(0, end + 1), Infinity),
-      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+      (e) => isCompactorError(e, 'CORRUPT_DATA'),
     );
     end = writeVarint(bytes, 1, 10);
     bytes[end++] = METHOD_LZ;
     end = writeVarint(bytes, end, 10);
     assert.throws(
       () => unpack(bytes.subarray(0, end), Infinity),
-      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+      (e) => isCompactorError(e, 'CORRUPT_DATA'),
     );
   });
 });

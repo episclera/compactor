@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { STREAM_BLOCK_BYTES } from './constants/index.ts';
 import {
-  CircuitError,
+  CompactorError,
   compress,
   createCompressStream,
   createDecompressStream,
   decompress,
   inspect,
-  type CircuitErrorCode,
+  type CompactorErrorCode,
 } from './index.ts';
 import { randomBytes, sampleText } from './test-utils/data.ts';
 
@@ -39,8 +39,8 @@ function split(bytes: Uint8Array, seed = 1): Uint8Array[] {
   return chunks;
 }
 
-async function rejectsCode(promise: Promise<unknown>, code: CircuitErrorCode): Promise<void> {
-  await assert.rejects(promise, (error) => error instanceof CircuitError && error.code === code);
+async function rejectsCode(promise: Promise<unknown>, code: CompactorErrorCode): Promise<void> {
+  await assert.rejects(promise, (error) => error instanceof CompactorError && error.code === code);
 }
 
 describe('streams', () => {
@@ -100,7 +100,7 @@ describe('streams', () => {
       ),
       'CORRUPT_DATA',
     );
-    assert.throws(() => decompress(packed.subarray(0, packed.length - 1)), CircuitError);
+    assert.throws(() => decompress(packed.subarray(0, packed.length - 1)), CompactorError);
   });
 
   it('reports data after the end', async () => {
@@ -135,6 +135,6 @@ describe('streams', () => {
       collect(source([42 as never]).pipeThrough(createCompressStream())),
       'INVALID_INPUT',
     );
-    assert.throws(() => createCompressStream({ level: 0 as never }), CircuitError);
+    assert.throws(() => createCompressStream({ level: 0 as never }), CompactorError);
   });
 });

@@ -1,4 +1,4 @@
-# @circuit/core
+# @compactor/core
 
 **Compress your data and save space.**
 
@@ -7,11 +7,11 @@ to store in a text column, put in JSON or a URL. Zero dependencies; runs in Node
 and workers.
 
 ```sh
-npm install @circuit/core
+npm install @compactor/core
 ```
 
 ```ts
-import { compress, decompress } from '@circuit/core';
+import { compress, decompress } from '@compactor/core';
 
 const packed = compress(JSON.stringify(bigObject)); // 'C9I6`aGo+…' — a plain string
 const json = decompress(packed);                      // exactly the original string
@@ -30,7 +30,7 @@ checksum), so `decompress` never needs options. Strings come back as strings, by
   `'url-safe'` (66 symbols, nothing to escape in a URL).
 - **Streams for large data** — `createCompressStream()` / `createDecompressStream()` keep memory flat
   however large the input is.
-- **Friendly errors** — every failure is a `CircuitError` with a stable `code` and a message that says
+- **Friendly errors** — every failure is a `CompactorError` with a stable `code` and a message that says
   what went wrong and what to do.
 - **Safe with untrusted input** — `decompress(value, { maxOutputBytes })` refuses decompression bombs
   before doing any work.
@@ -52,7 +52,7 @@ inspect(value): CompressedInfo        // sizes, method, dictionary… without de
 createCompressStream({ level?, checksum? }): TransformStream<string | Uint8Array, Uint8Array>
 createDecompressStream({ maxOutputBytes? }): TransformStream<Uint8Array, Uint8Array>
 
-CircuitError, isCircuitError(error, code?), DICTIONARIES, MIN_LEVEL, MAX_LEVEL, DEFAULT_LEVEL
+CompactorError, isCompactorError(error, code?), DICTIONARIES, MIN_LEVEL, MAX_LEVEL, DEFAULT_LEVEL
 ```
 
 ### Large files (Node)
@@ -60,22 +60,22 @@ CircuitError, isCircuitError(error, code?), DICTIONARIES, MIN_LEVEL, MAX_LEVEL, 
 ```ts
 import { createReadStream, createWriteStream } from 'node:fs';
 import { Readable, Writable } from 'node:stream';
-import { createCompressStream } from '@circuit/core';
+import { createCompressStream } from '@compactor/core';
 
 await Readable.toWeb(createReadStream('app.log'))
   .pipeThrough(createCompressStream())
-  .pipeTo(Writable.toWeb(createWriteStream('app.log.circuit')));
+  .pipeTo(Writable.toWeb(createWriteStream('app.log.compactor')));
 ```
 
 ### Handling errors
 
 ```ts
-import { decompress, isCircuitError } from '@circuit/core';
+import { decompress, isCompactorError } from '@compactor/core';
 
 try {
   decompress(valueFromUser, { maxOutputBytes: 10 * 1024 * 1024 });
 } catch (error) {
-  if (isCircuitError(error, 'CORRUPT_DATA')) showMessage('That link looks damaged.');
+  if (isCompactorError(error, 'CORRUPT_DATA')) showMessage('That link looks damaged.');
   else throw error;
 }
 ```
@@ -83,9 +83,9 @@ try {
 ## Docs
 
 Guides, the full API reference, the CLI and how it works:
-**https://episclera.github.io/circuit**
+**https://episclera.github.io/compactor**
 
-Prefer the terminal? See [`@circuit/cli`](https://www.npmjs.com/package/@circuit/cli).
+Prefer the terminal? See [`@compactor/cli`](https://www.npmjs.com/package/@compactor/cli).
 
 ## License
 

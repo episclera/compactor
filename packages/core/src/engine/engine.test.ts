@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LEVEL_PRESETS, MAX_MATCH } from '../constants/index.ts';
-import { isCircuitError } from '../errors/circuit-error.ts';
+import { isCompactorError } from '../errors/compactor-error.ts';
 import { equalBytes, randomBytes, sampleText } from '../test-utils/data.ts';
 import { lzDecompress } from './lz-decoder.ts';
 import { lzCompress } from './lz-encoder.ts';
@@ -71,7 +71,7 @@ describe('LZ engine', () => {
     const packed = lzCompress(text, LEVEL_PRESETS[5]!);
     assert.throws(
       () => lzDecompress(packed.subarray(0, packed.length >> 1), text.length),
-      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+      (e) => isCompactorError(e, 'CORRUPT_DATA'),
     );
   });
 
@@ -85,7 +85,7 @@ describe('LZ engine', () => {
       try {
         lzDecompress(broken, text.length);
       } catch (error) {
-        assert.ok(isCircuitError(error, 'CORRUPT_DATA'), String(error));
+        assert.ok(isCompactorError(error, 'CORRUPT_DATA'), String(error));
       }
     }
   });

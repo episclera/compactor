@@ -1,5 +1,5 @@
 /**
- * The Circuit container format. Every compressed value is self-describing: the decoder reads
+ * The Compactor container format. Every compressed value is self-describing: the decoder reads
  * everything it needs from the value itself, so `decompress()` takes no format options.
  *
  * Binary layout (what `compress(…, { output: 'bytes' })` returns):
