@@ -39,7 +39,7 @@ const link = `https://example.com/share?state=${compress(state, { dictionary: 'u
 ```
 
 A url-safe value needs **no escaping** in a URL, so it stays the same length inside one. It is about
-**4% longer** than a default-dictionary value of the same input, because it has fewer symbols to work
+**9% longer** than a default-dictionary value of the same input, because it has fewer symbols to work
 with.
 
 The dictionary is recorded in the value (its first character: `C` for default, `U` for url-safe), so
