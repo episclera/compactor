@@ -41,10 +41,10 @@ into Node.js.
 
 ```ts
 const compressed = file.stream().pipeThrough(createCompressStream());
-await fetch('/upload', { method: 'POST', body: compressed, duplex: 'half' });
-```
+const blob = await new Response(compressed).blob(); // memory-friendly, works in every browser
 
-Or keep it client-side: `await new Response(compressed).blob()`.
+await fetch('/upload', { method: 'POST', body: blob });
+```
 
 ## How it stays fast and small
 
