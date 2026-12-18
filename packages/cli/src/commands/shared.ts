@@ -3,7 +3,7 @@ import type { ParsedArgs } from '../args.ts';
 import { CliError, UsageError } from '../errors.ts';
 import { exists, stdinStream, type Io } from '../io.ts';
 
-export const EXTENSION = '.circuit';
+export const EXTENSION = '.compactor';
 
 /** Where a command reads from. */
 export type Source =

@@ -32,7 +32,7 @@ export async function run(
 }
 
 export async function withTempDir(fn: (dir: string) => Promise<void>): Promise<void> {
-  const dir = await mkdtemp(join(tmpdir(), 'circuit-cli-'));
+  const dir = await mkdtemp(join(tmpdir(), 'compactor-cli-'));
   try {
     await fn(dir);
   } finally {

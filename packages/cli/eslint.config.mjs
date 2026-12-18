@@ -1,3 +1,3 @@
-import base from '@circuit/eslint-config';
+import base from '@compactor/eslint-config';
 
 export default [...base];

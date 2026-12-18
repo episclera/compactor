@@ -19,7 +19,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@circuit/core": ["../core/src/index.ts"]
+      "@compactor/core": ["../core/src/index.ts"]
     }
   },
   "include": ["src"],

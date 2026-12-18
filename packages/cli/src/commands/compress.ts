@@ -4,7 +4,7 @@ import {
   DICTIONARIES,
   type CompressionLevel,
   type DictionaryName,
-} from '@circuit/core';
+} from '@compactor/core';
 import type { FlagSpec, ParsedArgs } from '../args.ts';
 import { UsageError } from '../errors.ts';
 import { formatBytes, formatDuration, formatPercent } from '../format.ts';
@@ -215,7 +215,7 @@ export async function runAll(
     } catch (error) {
       if (plan.length === 1 || error instanceof UsageError) throw error;
       ok = false;
-      io.stderr.write(`circuit: ${sourceLabel(source)}: ${(error as Error).message}\n`);
+      io.stderr.write(`compactor: ${sourceLabel(source)}: ${(error as Error).message}\n`);
     }
   }
   return ok;

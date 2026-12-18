@@ -1,4 +1,4 @@
-import { createDecompressStream, decompress, DICTIONARIES } from '@circuit/core';
+import { createDecompressStream, decompress, DICTIONARIES } from '@compactor/core';
 import type { FlagSpec, ParsedArgs } from '../args.ts';
 import { UsageError } from '../errors.ts';
 import { formatBytes, formatDuration, parseSize } from '../format.ts';
@@ -134,7 +134,7 @@ export async function runDecompress(args: ParsedArgs, io: Io): Promise<boolean> 
     args,
     io,
     COMMAND,
-    `Nothing to decompress. Pass a .circuit file, a value with --value "…", or pipe one in.`,
+    `Nothing to decompress. Pass a .compactor file, a value with --value "…", or pipe one in.`,
   );
   const plan = sources.map((source) => ({
     source,

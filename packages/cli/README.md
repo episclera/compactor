@@ -1,24 +1,24 @@
-# @circuit/cli
+# @compactor/cli
 
 **Compress your data and save space.** From your terminal.
 
-The `circuit` command: compress and decompress files, pipes and values from your terminal, powered by
-[`@circuit/core`](https://www.npmjs.com/package/@circuit/core).
+The `compactor` command: compress and decompress files, pipes and values from your terminal, powered by
+[`@compactor/core`](https://www.npmjs.com/package/@compactor/core).
 
 ```sh
-npm install --global @circuit/cli
+npm install --global @compactor/cli
 # or run it without installing
-npx @circuit/cli --help
+npx @compactor/cli --help
 ```
 
 ## Files
 
 ```sh
-circuit compress report.json                 # → report.json.circuit (the original is kept)
-circuit decompress report.json.circuit       # → report.json
-circuit compress *.log --out-dir archive     # several files into a folder
-circuit compress dump.sql -l 9 -o dump.cz    # smallest output, your own name
-circuit inspect report.json.circuit          # what's inside, without restoring it
+compactor compress report.json                 # → report.json.compactor (the original is kept)
+compactor decompress report.json.compactor       # → report.json
+compactor compress *.log --out-dir archive     # several files into a folder
+compactor compress dump.sql -l 9 -o dump.cz    # smallest output, your own name
+compactor inspect report.json.compactor          # what's inside, without restoring it
 ```
 
 Files are streamed, so they can be any size. Nothing is overwritten unless you pass `--force`, and a
@@ -27,19 +27,19 @@ failed run never leaves a half-written file behind.
 ## Values
 
 ```sh
-circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+compactor compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 # C8}nT)rh144B9lL(E@8U^0jp;x]#
-circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
+compactor decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 # tick tock tick tock tick tock tick tock tick tock tick tock
-circuit compress --value "$(cat state.json)" --dictionary url-safe   # safe to put in a URL
+compactor compress --value "$(cat state.json)" --dictionary url-safe   # safe to put in a URL
 ```
 
 ## Pipes
 
 ```sh
-cat app.log | circuit compress > app.log.circuit
-circuit decompress < app.log.circuit | grep ERROR
-pg_dump mydb | circuit compress -o mydb.sql.circuit
+cat app.log | compactor compress > app.log.compactor
+compactor decompress < app.log.compactor | grep ERROR
+pg_dump mydb | compactor compress -o mydb.sql.compactor
 ```
 
 `decompress` recognises text and binary values by itself — the value says how it was compressed.
@@ -60,12 +60,12 @@ pg_dump mydb | circuit compress -o mydb.sql.circuit
 | `--json` | inspect | Machine-readable output |
 | `-q, --quiet` | compress, decompress | No summary line |
 
-Exit codes: `0` success, `1` a file or data problem, `2` a usage mistake. Run `circuit help <command>`
+Exit codes: `0` success, `1` a file or data problem, `2` a usage mistake. Run `compactor help <command>`
 for details.
 
 ## Docs
 
-https://episclera.github.io/circuit/docs/cli
+https://episclera.github.io/compactor/docs/cli
 
 ## License
 

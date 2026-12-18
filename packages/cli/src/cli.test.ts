@@ -2,30 +2,30 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { decompress } from '@circuit/core';
+import { decompress } from '@compactor/core';
 import { parseArgs } from './args.ts';
 import { parseSize } from './format.ts';
 import { run, withTempDir } from './test-support.ts';
 
 const sample = 'The quick brown fox jumps over the lazy dog.\n'.repeat(2000);
 
-describe('circuit compress / decompress files', () => {
+describe('compactor compress / decompress files', () => {
   it('round-trips a file next to itself and keeps the original', () =>
     withTempDir(async (dir) => {
       const file = join(dir, 'notes.txt');
       await writeFile(file, sample);
       const compressed = await run(['compress', file]);
       assert.equal(compressed.code, 0, compressed.stderr);
-      assert.match(compressed.stderr, /notes\.txt → .*notes\.txt\.circuit/);
-      const packed = await readFile(`${file}.circuit`);
+      assert.match(compressed.stderr, /notes\.txt → .*notes\.txt\.compactor/);
+      const packed = await readFile(`${file}.compactor`);
       assert.ok(packed.length < sample.length / 10);
 
       await writeFile(file, 'replaced');
-      const refused = await run(['decompress', `${file}.circuit`]);
+      const refused = await run(['decompress', `${file}.compactor`]);
       assert.equal(refused.code, 1);
       assert.match(refused.stderr, /already exists\. Use --force/);
 
-      const restored = await run(['decompress', `${file}.circuit`, '--force', '--quiet']);
+      const restored = await run(['decompress', `${file}.compactor`, '--force', '--quiet']);
       assert.equal(restored.code, 0, restored.stderr);
       assert.equal(restored.stderr, '');
       assert.equal(await readFile(file, 'utf8'), sample);
@@ -46,9 +46,9 @@ describe('circuit compress / decompress files', () => {
       assert.equal(result.code, 0, result.stderr);
       assert.deepEqual((await readdir(dir)).sort(), [
         'a.txt',
-        'a.txt.circuit',
+        'a.txt.compactor',
         'b.txt',
-        'b.txt.circuit',
+        'b.txt.compactor',
       ]);
     }));
 
@@ -74,16 +74,16 @@ describe('circuit compress / decompress files', () => {
       const file = join(dir, 'x.bin');
       await writeFile(file, sample);
       await run(['compress', file, '-q']);
-      const packed = await readFile(`${file}.circuit`);
-      await writeFile(`${file}.circuit`, packed.subarray(0, packed.length - 3));
-      const result = await run(['decompress', `${file}.circuit`, '-o', join(dir, 'out.bin')]);
+      const packed = await readFile(`${file}.compactor`);
+      await writeFile(`${file}.compactor`, packed.subarray(0, packed.length - 3));
+      const result = await run(['decompress', `${file}.compactor`, '-o', join(dir, 'out.bin')]);
       assert.equal(result.code, 1);
       assert.match(result.stderr, /incomplete|damaged/);
-      assert.deepEqual((await readdir(dir)).sort(), ['x.bin', 'x.bin.circuit']);
+      assert.deepEqual((await readdir(dir)).sort(), ['x.bin', 'x.bin.compactor']);
     }));
 });
 
-describe('circuit with values and pipes', () => {
+describe('compactor with values and pipes', () => {
   it('compresses --value to a printable text value and back', async () => {
     const compressed = await run(['compress', '--value', 'hello hello hello']);
     assert.equal(compressed.code, 0);
@@ -130,7 +130,7 @@ describe('circuit with values and pipes', () => {
   });
 });
 
-describe('circuit usage errors', () => {
+describe('compactor usage errors', () => {
   it('explains mistakes and exits with 2', async () => {
     for (const [argv, message] of [
       [['compress', '--levle', '3', 'x'], /Did you mean --level\?/],
@@ -138,24 +138,24 @@ describe('circuit usage errors', () => {
       [['compress', '--text', '--binary', 'x'], /either --text or --binary/],
       [['compress', 'a', 'b', '-o', 'c'], /Use --out-dir/],
       [['compress'], /Nothing to compress/],
-      [['decompress', 'file.txt'], /doesn't end in \.circuit/],
+      [['decompress', 'file.txt'], /doesn't end in \.compactor/],
       [['explode'], /Unknown command 'explode'/],
     ] as const) {
       const result = await run([...argv]);
       assert.equal(result.code, 2, `${argv.join(' ')}: ${result.stderr}`);
       assert.match(result.stderr, message);
-      assert.match(result.stderr, /Run 'circuit/);
+      assert.match(result.stderr, /Run 'compactor/);
     }
   });
 
   it('turns file errors into plain sentences', async () => {
     const result = await run(['compress', '/definitely/not/here.txt']);
     assert.equal(result.code, 1);
-    assert.equal(result.stderr, 'circuit: No such file: /definitely/not/here.txt\n');
+    assert.equal(result.stderr, 'compactor: No such file: /definitely/not/here.txt\n');
   });
 
   it('prints help and the version', async () => {
-    assert.match((await run(['--help'])).stdout.toString(), /circuit compress/);
+    assert.match((await run(['--help'])).stdout.toString(), /compactor compress/);
     assert.match((await run(['help', 'decompress'])).stdout.toString(), /--max-size/);
     assert.match((await run(['compress', '-h'])).stdout.toString(), /--dictionary/);
     assert.match((await run(['--version'])).stdout.toString(), /^\d+\.\d+\.\d+\n$/);

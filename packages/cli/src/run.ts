@@ -1,4 +1,4 @@
-import { isCircuitError } from '@circuit/core';
+import { isCompactorError } from '@compactor/core';
 import { parseArgs, type FlagSpec, type ParsedArgs } from './args.ts';
 import { compressFlags, runCompress } from './commands/compress.ts';
 import { decompressFlags, runDecompress } from './commands/decompress.ts';
@@ -56,7 +56,7 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
     if (!command) {
       throw new UsageError(
         first.startsWith('-')
-          ? `Start with a command: circuit compress, circuit decompress or circuit inspect.`
+          ? `Start with a command: compactor compress, compactor decompress or compactor inspect.`
           : `Unknown command '${first}'. Commands: compress, decompress, inspect.`,
       );
     }
@@ -73,20 +73,20 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
 
 function report(error: unknown, io: Io): number {
   if (error instanceof UsageError) {
-    const help = error.command ? `circuit help ${error.command}` : 'circuit --help';
-    io.stderr.write(`circuit: ${error.message}\nRun '${help}' to see how to use it.\n`);
+    const help = error.command ? `compactor help ${error.command}` : 'compactor --help';
+    io.stderr.write(`compactor: ${error.message}\nRun '${help}' to see how to use it.\n`);
     return 2;
   }
-  if (isCircuitError(error) || error instanceof CliError) {
-    io.stderr.write(`circuit: ${error.message}\n`);
+  if (isCompactorError(error) || error instanceof CliError) {
+    io.stderr.write(`compactor: ${error.message}\n`);
     return 1;
   }
-  const detail = process.env.CIRCUIT_DEBUG
+  const detail = process.env.COMPACTOR_DEBUG
     ? (error as Error).stack
     : ((error as Error)?.message ?? String(error));
   io.stderr.write(
-    `circuit: something went wrong: ${detail}\nSet CIRCUIT_DEBUG=1 for details, and please report it at ` +
-      `https://github.com/episclera/circuit/issues\n`,
+    `compactor: something went wrong: ${detail}\nSet COMPACTOR_DEBUG=1 for details, and please report it at ` +
+      `https://github.com/episclera/compactor/issues\n`,
   );
   return 1;
 }

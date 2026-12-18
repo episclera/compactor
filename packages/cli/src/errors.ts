@@ -22,7 +22,7 @@ export function describeFsError(error: unknown, path: string): CliError {
   const code = (error as { code?: string }).code;
   const messages: Record<string, string> = {
     ENOENT: `No such file: ${path}`,
-    EISDIR: `${path} is a directory. Circuit works on files; to compress a folder, archive it first (for example with tar).`,
+    EISDIR: `${path} is a directory. Compactor works on files; to compress a folder, archive it first (for example with tar).`,
     EACCES: `Permission denied: ${path}`,
     EPERM: `Permission denied: ${path}`,
     ENOSPC: `No space left on the device while writing ${path}`,

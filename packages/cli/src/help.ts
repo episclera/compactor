@@ -1,36 +1,36 @@
-export const MAIN_HELP = `circuit — compress and decompress files, pipes and values
+export const MAIN_HELP = `compactor — compress and decompress files, pipes and values
 
 Usage
-  circuit compress [files…] [options]     Compress files (→ <file>.circuit), stdin or a value
-  circuit decompress [files…] [options]   Restore .circuit files, stdin or a value
-  circuit inspect [files…] [options]      Show what's inside a compressed value
-  circuit help [command]                  Show help for a command
+  compactor compress [files…] [options]     Compress files (→ <file>.compactor), stdin or a value
+  compactor decompress [files…] [options]   Restore .compactor files, stdin or a value
+  compactor inspect [files…] [options]      Show what's inside a compressed value
+  compactor help [command]                  Show help for a command
 
 Examples
-  circuit compress report.pdf             writes report.pdf.circuit
-  circuit decompress report.pdf.circuit   writes report.pdf
-  circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
-  cat app.log | circuit compress > app.log.circuit
+  compactor compress report.pdf               writes report.pdf.compactor
+  compactor decompress report.pdf.compactor   writes report.pdf
+  compactor compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+  cat app.log | compactor compress > app.log.compactor
 
 Options
   -h, --help       Show help
   -V, --version    Show the version
 
-Docs: https://episclera.github.io/circuit
+Docs: https://episclera.github.io/compactor
 `;
 
 export const COMMAND_HELP: Record<string, string> = {
-  compress: `circuit compress — compress files, stdin or a value
+  compress: `compactor compress — compress files, stdin or a value
 
 Usage
-  circuit compress <file> [<file>…]   Each file → <file>.circuit (the original is kept)
-  circuit compress --value "<text>"   Prints the compressed value as text
-  <command> | circuit compress        Compresses piped data to stdout
+  compactor compress <file> [<file>…]   Each file → <file>.compactor (the original is kept)
+  compactor compress --value "<text>"   Prints the compressed value as text
+  <command> | compactor compress        Compresses piped data to stdout
 
 Input and output
   -v, --value <text>       Compress this text instead of a file
   -o, --output <file>      Write here instead (use - for stdout); one input only
-      --out-dir <folder>   Put the .circuit files in this folder
+      --out-dir <folder>   Put the .compactor files in this folder
   -f, --force              Overwrite existing files
 
 Format
@@ -48,17 +48,17 @@ Compression
   -q, --quiet              Don't print the summary line
 
 Examples
-  circuit compress notes.txt                  notes.txt → notes.txt.circuit
-  circuit compress *.log --out-dir archive    every log into ./archive
-  circuit compress data.json -l 9 -o data.cz  smallest output, custom name
-  circuit compress --value "$(cat config.json)" --dictionary url-safe
+  compactor compress notes.txt                  notes.txt → notes.txt.compactor
+  compactor compress *.log --out-dir archive    every log into ./archive
+  compactor compress data.json -l 9 -o data.cz  smallest output, custom name
+  compactor compress --value "$(cat config.json)" --dictionary url-safe
 `,
-  decompress: `circuit decompress — restore files, stdin or a value
+  decompress: `compactor decompress — restore files, stdin or a value
 
 Usage
-  circuit decompress <file.circuit> [<file>…]  Each file → its name without .circuit
-  circuit decompress --value "<value>"         Prints the original
-  <command> | circuit decompress               Restores piped data to stdout
+  compactor decompress <file.compactor> [<file>…]  Each file → its name without .compactor
+  compactor decompress --value "<value>"         Prints the original
+  <command> | compactor decompress               Restores piped data to stdout
 
 Text and binary values are recognised automatically, and the value itself says how it was
 compressed, so there is nothing else to choose.
@@ -76,22 +76,22 @@ Safety
   -q, --quiet              Don't print the summary line
 
 Examples
-  circuit decompress notes.txt.circuit            notes.txt.circuit → notes.txt
-  circuit decompress backup.circuit -o - | less   read it without writing a file
-  circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
+  compactor decompress notes.txt.compactor            notes.txt.compactor → notes.txt
+  compactor decompress backup.compactor -o - | less   read it without writing a file
+  compactor decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 `,
-  inspect: `circuit inspect — show what's inside a compressed value, without restoring it
+  inspect: `compactor inspect — show what's inside a compressed value, without restoring it
 
 Usage
-  circuit inspect <file.circuit> [<file>…]
-  circuit inspect --value "<value>"
-  <command> | circuit inspect
+  compactor inspect <file.compactor> [<file>…]
+  compactor inspect --value "<value>"
+  <command> | compactor inspect
 
 Options
   -v, --value <value>      Inspect this text value
       --json               Print the details as JSON
 
 Example
-  circuit inspect notes.txt.circuit
+  compactor inspect notes.txt.compactor
 `,
 };

@@ -1,16 +1,16 @@
 {
-  "name": "@circuit/cli",
+  "name": "@compactor/cli",
   "version": "0.0.0",
-  "description": "Compress your data and save space — from your terminal. The `circuit` command for files, folders of logs, pipes and values.",
+  "description": "Compress your data and save space — from your terminal. The `compactor` command for files, folders of logs, pipes and values.",
   "license": "MIT",
-  "homepage": "https://github.com/episclera/circuit#readme",
+  "homepage": "https://github.com/episclera/compactor#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/episclera/circuit.git",
+    "url": "git+https://github.com/episclera/compactor.git",
     "directory": "packages/cli"
   },
   "bugs": {
-    "url": "https://github.com/episclera/circuit/issues"
+    "url": "https://github.com/episclera/compactor/issues"
   },
   "keywords": [
     "compression",
@@ -24,7 +24,7 @@
     "node": ">=20.19.0"
   },
   "bin": {
-    "circuit": "dist/cli.js"
+    "compactor": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,9 +49,9 @@
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@circuit/core": "^0.0.0"
+    "@compactor/core": "^0.0.0"
   },
   "devDependencies": {
-    "@circuit/eslint-config": "*"
+    "@compactor/eslint-config": "*"
   }
 }

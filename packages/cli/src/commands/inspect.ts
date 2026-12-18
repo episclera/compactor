@@ -1,4 +1,4 @@
-import { inspect, type CompressedInfo } from '@circuit/core';
+import { inspect, type CompressedInfo } from '@compactor/core';
 import type { FlagSpec, ParsedArgs } from '../args.ts';
 import { formatBytes, formatPercent } from '../format.ts';
 import { readStdin, readWhole, type Io } from '../io.ts';
@@ -30,7 +30,7 @@ export function describeInfo(info: CompressedInfo): string {
       ? `${info.compressedLength} characters`
       : formatBytes(info.compressedLength);
   const rows: [string, string][] = [
-    ['format', `Circuit format ${info.format}`],
+    ['format', `Compactor format ${info.format}`],
     ['method', METHOD_LABELS[info.method]],
     ['original', `${info.original}, ${formatBytes(info.originalBytes)}`],
     [
@@ -48,7 +48,7 @@ export async function runInspect(args: ParsedArgs, io: Io): Promise<boolean> {
     args,
     io,
     COMMAND,
-    `Nothing to inspect. Pass a .circuit file, a value with --value "…", or pipe one in.`,
+    `Nothing to inspect. Pass a .compactor file, a value with --value "…", or pipe one in.`,
   );
   const json = args.flags.has('json');
   const results: Record<string, unknown>[] = [];
