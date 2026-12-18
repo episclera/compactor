@@ -1,87 +1,43 @@
 /**
- * Circuit docs theme. The design tokens (`--cc-*`) are defined here, once per colour mode, and the
- * Infima variables Docusaurus reads are mapped onto them. Change a colour here and the whole site
- * follows.
+ * Circuit docs theme — the same stylesheet as the PortQueue docs, mapping Docusaurus's Infima
+ * variables onto the design tokens in `theme.css` (loaded before this file by `customCss` in
+ * docusaurus.config.ts). No colour is written here: change a colour in `theme.css`.
  *
- * Palette: "circuit board" — a deep teal for traces and interactive text, copper for nodes and
- * accents, on cool neutral surfaces.
+ * Infima wants a ladder of shades around its primary colour; those are mixed from the one token
+ * rather than hand-picked, so they cannot drift from it.
  */
 
+/* Aliases for names Circuit's components use, mapped onto the shared tokens. */
 :root {
-  /* Brand. */
-  --cc-color-brand: #0f9b8e; /* trace teal */
-  --cc-color-brand-strong: #0b6f66; /* links/text on light surfaces */
-  --cc-color-accent: #d9822b; /* copper nodes */
-  --cc-color-on-brand: #ffffff;
-
-  /* Neutral surfaces. */
-  --cc-color-bg: #f5f8f9;
-  --cc-color-surface: #ffffff;
-  --cc-color-surface-alt: #eaf0f2;
-  --cc-color-border: #d6e0e3;
-  --cc-color-text: #14232b;
-  --cc-color-text-muted: #4f6470;
-
-  /* Semantic text colours for admonition headings. */
-  --cc-color-info-text: #1d5fa8;
-  --cc-color-warning-text: #a35a0f;
-  --cc-color-danger-text: #b42323;
-
-  /* Shape, depth, type, motion. */
-  --cc-radius-sm: 6px;
-  --cc-radius-md: 10px;
-  --cc-radius-lg: 16px;
-  --cc-radius-pill: 999px;
-  --cc-shadow-sm: 0 1px 2px rgba(15, 35, 45, 0.06), 0 1px 3px rgba(15, 35, 45, 0.06);
-  --cc-shadow-md: 0 2px 6px rgba(15, 35, 45, 0.07), 0 6px 16px rgba(15, 35, 45, 0.06);
-  --cc-shadow-lg: 0 8px 24px rgba(15, 35, 45, 0.1), 0 16px 40px rgba(15, 35, 45, 0.08);
-  --cc-font-body:
-    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --cc-font-mono:
-    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --cc-motion-fast: 120ms;
-  --cc-motion-slow: 240ms;
+  --cc-color-brand-strong: var(--cc-color-link);
 }
 
-[data-theme='dark'] {
-  --cc-color-brand: #2cc4b3;
-  --cc-color-brand-strong: #5fd9cb;
-  --cc-color-accent: #f0a057;
-  --cc-color-on-brand: #06201d;
-
-  --cc-color-bg: #0b141a;
-  --cc-color-surface: #111d25;
-  --cc-color-surface-alt: #172731;
-  --cc-color-border: #233843;
-  --cc-color-text: #e3edf0;
-  --cc-color-text-muted: #9ab0ba;
-
-  --cc-color-info-text: #7fb6f2;
-  --cc-color-warning-text: #f2b070;
-  --cc-color-danger-text: #f28b8b;
-
-  --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --cc-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --cc-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-:root,
-[data-theme='dark'] {
-  --ifm-color-primary: var(--cc-color-brand-strong);
-  --ifm-color-primary-dark: color-mix(in srgb, var(--cc-color-brand-strong) 90%, black);
-  --ifm-color-primary-darker: color-mix(in srgb, var(--cc-color-brand-strong) 82%, black);
-  --ifm-color-primary-darkest: color-mix(in srgb, var(--cc-color-brand-strong) 68%, black);
-  --ifm-color-primary-light: color-mix(in srgb, var(--cc-color-brand-strong) 80%, white);
-  --ifm-color-primary-lighter: color-mix(in srgb, var(--cc-color-brand-strong) 68%, white);
-  --ifm-color-primary-lightest: color-mix(in srgb, var(--cc-color-brand-strong) 45%, white);
+:root {
+  /* Interactive/text green: the darker tone on light surfaces, the lighter one on dark. */
+  --ifm-color-primary: var(--cc-color-link);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--cc-color-link) 90%, black);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--cc-color-link) 82%, black);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--cc-color-link) 68%, black);
+  --ifm-color-primary-light: color-mix(in srgb, var(--cc-color-link) 80%, white);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--cc-color-link) 68%, white);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--cc-color-link) 45%, white);
+  /* Dark text on the muted green/semantic fills (never white) — WCAG AA. */
   --ifm-button-color: var(--cc-color-on-brand);
 
+  /* Muted semantic colours (admonitions, badges). */
+  --ifm-color-success: var(--cc-color-brand-hover);
+  --ifm-color-warning: var(--cc-color-warning-hover);
+  --ifm-color-danger: var(--cc-color-danger-hover);
+  --ifm-color-info: var(--cc-color-info);
+
+  /* Neutral fields. */
   --ifm-background-color: var(--cc-color-bg);
   --ifm-background-surface-color: var(--cc-color-surface);
   --ifm-font-color-base: var(--cc-color-text);
   --ifm-code-background: var(--cc-color-surface-alt);
   --ifm-color-emphasis-300: var(--cc-color-border);
 
+  /* Rounded surfaces + soft depth over hard borders. */
   --ifm-global-radius: var(--cc-radius-md);
   --ifm-card-border-radius: var(--cc-radius-lg);
   --ifm-button-border-radius: var(--cc-radius-md);
@@ -90,43 +46,64 @@
   --ifm-global-shadow-md: var(--cc-shadow-md);
   --ifm-global-shadow-tl: var(--cc-shadow-lg);
 
+  /* Typography — the same stacks the dashboard uses. */
   --ifm-font-family-base: var(--cc-font-body);
   --ifm-font-family-monospace: var(--cc-font-mono);
   --ifm-line-height-base: 1.7;
   --ifm-heading-font-weight: 700;
   --ifm-spacing-horizontal: 1.25rem;
   --ifm-navbar-height: 4rem;
+
   --ifm-code-font-size: 92%;
-  --docusaurus-highlighted-code-line-bg: color-mix(in srgb, var(--cc-color-brand) 15%, transparent);
+  --docusaurus-highlighted-code-line-bg: color-mix(in srgb, var(--cc-color-link) 15%, transparent);
 
   --ifm-transition-fast: var(--cc-motion-fast);
   --ifm-transition-slow: var(--cc-motion-slow);
 }
 
-/* Opaque navbar with a soft shadow. */
-.navbar,
+/* Sticky navbar with a soft shadow — kept fully opaque so content never shows through it. */
+.navbar {
+  box-shadow: var(--ifm-global-shadow-lw);
+  border-bottom: none;
+  background-color: var(--ifm-background-surface-color);
+}
+[data-theme='dark'] .navbar {
+  background-color: var(--ifm-background-surface-color);
+}
+
+/* The mobile slide-out menu shares the navbar surface — keep it opaque too. */
 .navbar-sidebar,
 .navbar-sidebar__backdrop {
   background-color: var(--ifm-background-surface-color);
 }
-.navbar {
-  box-shadow: var(--ifm-global-shadow-lw);
-  border-bottom: none;
-}
+
+/* Desktop-only navbar polish. */
 @media (min-width: 997px) {
   .navbar__brand {
     margin-right: 1rem;
   }
-  .navbar__items--right > .navbar__item:last-child {
+  /* Breathing room before the GitHub link, which sits to the right of the nav links. */
+  .navbar__items--right > .navbar__item:last-child,
+  .navbar__items--right > .navbar__link[href*='github'] {
     margin-left: 0.75rem;
   }
 }
+
 .navbar__title {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-/* Buttons, cards and code: rounded, soft depth. */
+/* Rounded, soft-shadow search input — the reference "borderless" style. */
+.navbar__search-input,
+.DocSearch-Button {
+  border: none;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-color-bg);
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+/* Buttons: rounded, spacious, soft hover lift. */
 .button {
   box-shadow: var(--ifm-global-shadow-lw);
   transition:
@@ -137,28 +114,39 @@
   transform: translateY(-1px);
   box-shadow: var(--ifm-global-shadow-md);
 }
+
+/* Cards & surfaces. */
 .card {
   box-shadow: var(--ifm-global-shadow-md);
   border: none;
   border-radius: var(--ifm-card-border-radius);
 }
+
+/* Code blocks: rounded, soft shadow. */
 .theme-code-block,
 pre[class*='language-'] {
   border-radius: var(--cc-radius-md);
   box-shadow: var(--ifm-global-shadow-md);
 }
 
-/* Admonitions: a plain surface banner; only the heading takes the semantic colour. */
+/*
+ * Admonitions / callouts: always a plain white (surface) banner — no coloured fill.
+ * Only the heading (icon + title) takes a semantic colour, by level:
+ * info → blue, warning → orange, danger/error → red. Note stays neutral; tip reuses the
+ * info blue so the docs never show a green banner.
+ */
 .theme-admonition {
   --ifm-alert-background-color: var(--ifm-background-surface-color);
   --ifm-alert-background-color-highlight: rgba(0, 0, 0, 0);
   background-color: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-left: 3px solid var(--cc-color-brand);
+  border-left: 0;
   border-radius: var(--cc-radius-md);
   box-shadow: var(--ifm-global-shadow-lw);
   color: var(--ifm-color-content);
 }
+
+/* The heading is the first child of the admonition; colour it (and its icon) by level. */
 .theme-admonition > div:first-child {
   color: var(--ifm-color-emphasis-800);
 }
@@ -166,49 +154,108 @@ pre[class*='language-'] {
 .theme-admonition-tip > div:first-child {
   color: var(--cc-color-info-text);
 }
-.theme-admonition-warning,
-.theme-admonition-caution {
-  border-left-color: var(--cc-color-accent);
-}
 .theme-admonition-warning > div:first-child,
 .theme-admonition-caution > div:first-child {
   color: var(--cc-color-warning-text);
-}
-.theme-admonition-danger {
-  border-left-color: var(--cc-color-danger-text);
 }
 .theme-admonition-danger > div:first-child {
   color: var(--cc-color-danger-text);
 }
 
-/* Footer and sidebar polish. */
+/* Light footer on the surface colour, separated from the page by a hairline. */
 .footer--light {
   background-color: var(--cc-color-surface);
   border-top: 1px solid var(--cc-color-border);
 }
+
+/* Sidebar polish. */
 .menu__link {
   border-radius: 8px;
 }
 .menu__link--active {
   font-weight: 600;
 }
-.menu__link--active:not(.menu__link--sublist),
-.table-of-contents__link--active,
-.table-of-contents__link:hover,
-.pagination-nav__link .pagination-nav__label {
+/* Active page title in the left sidebar uses the darker green (light mode). */
+.menu__link--active:not(.menu__link--sublist) {
   color: var(--ifm-color-primary);
 }
+
+/* Right-hand table of contents: active + hovered entries in the darker green. */
+.table-of-contents__link--active,
+.table-of-contents__link--active code,
+.table-of-contents__link:hover,
+.table-of-contents__link:hover code {
+  color: var(--ifm-color-primary);
+}
+
+/* Prev/next pagination at the end of a page — darker green label and hover border. */
 .pagination-nav__link:hover {
   border-color: var(--ifm-color-primary);
 }
+.pagination-nav__link:hover .pagination-nav__label,
+.pagination-nav__link .pagination-nav__label {
+  color: var(--ifm-color-primary);
+}
+
+/*
+ * Interactive text uses the darker green (light mode) / lighter green (dark mode) via
+ * --ifm-color-primary: body links, breadcrumb links, and the active breadcrumb.
+ */
 .markdown a,
 article a:not(.card):not(.button):not(.pagination-nav__link),
 .breadcrumbs__link {
   color: var(--ifm-color-primary);
 }
 .breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--ifm-color-primary);
   background: transparent;
   font-weight: 600;
+}
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Compact tab strips: the default Infima item is taller than a code-snippet switcher needs. */
+.tabs__item {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+/*
+ * Tabbed snippets are one card: the tab strip(s) form the card's header and the selected code block
+ * is its body, flush underneath. Applies to every <Tabs> block (DriverTabs, TxTabs, inline MDX tabs)
+ * and to <InstallTabs>/<DriverSnippet>, whose selector rows sit in `.cc-tabs-header`.
+ */
+.tabs-container {
+  margin-bottom: var(--ifm-leading);
+  border: 1px solid var(--cc-color-border);
+  border-radius: var(--cc-radius-md);
+  box-shadow: var(--ifm-global-shadow-md);
+  overflow: hidden;
+}
+.tabs-container > .tabs,
+.tabs-container > .cc-tabs-header {
+  padding: 0 var(--cc-space-2);
+  background: var(--cc-color-surface);
+  border-bottom: 1px solid var(--cc-color-border);
+}
+.tabs-container > .margin-top--md {
+  margin-top: 0 !important;
+}
+.tabs-container .theme-code-block,
+.tabs-container pre[class*='language-'] {
+  margin-bottom: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Tables: full width, quiet header. */
@@ -218,15 +265,4 @@ article a:not(.card):not(.button):not(.pagination-nav__link),
 }
 .markdown table thead tr {
   background: var(--cc-color-surface-alt);
-}
-
-/* Respect reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
