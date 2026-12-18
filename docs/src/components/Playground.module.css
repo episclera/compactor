@@ -1,35 +1,6 @@
 .playground {
-  border: 1px solid var(--cc-color-border);
-  border-radius: var(--cc-radius-lg);
-  background: var(--cc-color-surface);
-  box-shadow: var(--cc-shadow-md);
-  overflow: hidden;
   text-align: left;
-}
-
-.tabs {
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.5rem 0.75rem 0;
-  background: var(--cc-color-surface-alt);
-  border-bottom: 1px solid var(--cc-color-border);
-}
-
-.tab {
-  border: none;
-  background: transparent;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--cc-color-text-muted);
-  border-radius: var(--cc-radius-sm) var(--cc-radius-sm) 0 0;
-  cursor: pointer;
-}
-
-.tabActive {
   background: var(--cc-color-surface);
-  color: var(--cc-color-brand-strong);
-  box-shadow: inset 0 -2px 0 var(--cc-color-brand);
 }
 
 .body {

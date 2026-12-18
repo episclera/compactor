@@ -1,153 +1,188 @@
 .hero {
-  padding: 5rem 1.5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 1rem 5rem;
   text-align: center;
   background:
-    radial-gradient(
-      ellipse at top,
-      color-mix(in srgb, var(--cc-color-brand) 14%, transparent),
-      transparent 65%
-    ),
-    var(--cc-color-bg);
+    radial-gradient(1200px 500px at 50% -10%, rgba(169, 216, 184, 0.3), transparent 70%),
+    radial-gradient(900px 400px at 85% 10%, rgba(143, 184, 216, 0.22), transparent 65%);
 }
 
 .heroBrand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
+  margin-bottom: 0.25rem;
 }
 
 .heroLogo {
-  width: 72px;
-  height: 72px;
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 8px 24px rgba(111, 161, 132, 0.3));
 }
 
 .heroTitle {
-  margin: 0;
-  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--cc-color-brand-hover);
 }
 
 .heroTagline {
-  max-width: 40rem;
-  margin: 1.25rem auto 1.25rem;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: var(--cc-color-text);
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  opacity: 0.85;
 }
 
 .ctas {
   display: flex;
-  flex-wrap: wrap;
+  gap: 0.9rem;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  flex-wrap: wrap;
 }
 
 .cta {
-  padding: 0.7rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 1.4rem;
+  border-radius: 10px;
   font-weight: 700;
-  border-radius: var(--cc-radius-pill);
-  box-shadow: var(--cc-shadow-sm);
+  font-size: 1rem;
+  text-decoration: none;
   transition:
-    transform var(--cc-motion-fast) ease,
-    box-shadow var(--cc-motion-fast) ease;
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
 }
 
 .cta:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--cc-shadow-md);
   text-decoration: none;
+  transform: translateY(-1px);
+  border-color: var(--cc-color-brand);
 }
 
-.ctaPrimary {
-  color: var(--cc-color-on-brand);
-  background: var(--cc-color-brand);
-}
-
+/* On the green primary fill, text is always the near-black brand text (never white),
+   in both light and dark themes; the surface secondary follows the theme text colour. */
+.ctaPrimary,
 .ctaPrimary:hover {
   color: var(--cc-color-on-brand);
 }
 
-.ctaSecondary {
+.ctaPrimary {
+  border: 1px solid var(--cc-color-brand);
+  background: var(--cc-color-brand);
+}
+
+.ctaPrimary:hover {
+  background: var(--cc-color-brand-hover);
+}
+
+.ctaSecondary,
+.ctaSecondary:hover {
   color: var(--cc-color-text);
   background: var(--cc-color-surface);
+}
+
+.ctaSecondary {
   border: 1px solid var(--cc-color-border);
 }
 
-.ctaSecondary:hover {
-  color: var(--cc-color-text);
-}
-
 .section {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 0;
-  text-align: center;
+  padding: 4rem 1.25rem;
 }
 
 .sectionTight {
-  padding-top: 2.5rem;
-}
-
-.section:last-child {
-  padding-bottom: 4rem;
+  padding: 1.5rem 1.25rem 4rem;
 }
 
 .sectionTitle {
-  font-size: 2rem;
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
   letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
 }
 
 .sectionLead {
-  max-width: 44rem;
-  margin: 0 auto 1.5rem;
-  color: var(--cc-color-text-muted);
+  text-align: center;
+  opacity: 0.75;
+  max-width: 40rem;
+  margin: 0 auto 2.5rem;
 }
 
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.25rem;
-  text-align: left;
 }
 
 .feature {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.6rem;
+  border-radius: 16px;
   background: var(--cc-color-surface);
   border: 1px solid var(--cc-color-border);
-  border-radius: var(--cc-radius-lg);
-  box-shadow: var(--cc-shadow-sm);
+  box-shadow: var(--ifm-global-shadow-md);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.feature:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ifm-global-shadow-tl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature,
+  .feature:hover {
+    transform: none;
+  }
 }
 
 .featureIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 0.75rem;
-  color: var(--cc-color-brand-strong);
-  background: color-mix(in srgb, var(--cc-color-brand) 14%, transparent);
-  border-radius: var(--cc-radius-md);
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  color: var(--cc-color-brand-hover);
 }
 
 .featureTitle {
   font-weight: 700;
-  font-size: 1.1rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .featureBody {
-  flex: 1;
   font-size: 0.95rem;
-  color: var(--cc-color-text-muted);
+  opacity: 0.8;
+  margin: 0;
 }
 
 .featureLink {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
+  margin-top: auto;
+  padding-top: 1rem;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cc-color-brand-hover);
+}
+
+.featureLink:hover {
+  text-decoration: none;
+  color: var(--cc-color-brand);
+}
+
+.featureIcon svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .code,

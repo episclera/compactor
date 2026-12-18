@@ -78,21 +78,26 @@ export default function Playground(): ReactNode {
     compressed.info && originalBytes > 0 ? compressed.output.length / originalBytes : undefined;
 
   return (
-    <div className={styles.playground}>
-      <div className={styles.tabs} role="tablist">
+    // The same tab markup Docusaurus's <Tabs> renders, so the playground is styled exactly like the
+    // tabbed code cards (see `.tabs-container` in src/css/custom.css).
+    <div className={clsx('tabs-container', styles.playground)}>
+      <ul className="tabs" role="tablist">
         {(['compress', 'decompress'] as const).map((m) => (
-          <button
+          <li
             key={m}
-            type="button"
             role="tab"
+            tabIndex={mode === m ? 0 : -1}
             aria-selected={mode === m}
-            className={clsx(styles.tab, mode === m && styles.tabActive)}
+            className={clsx('tabs__item', mode === m && 'tabs__item--active')}
             onClick={() => setMode(m)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') setMode(m);
+            }}
           >
             {m === 'compress' ? 'Compress' : 'Decompress'}
-          </button>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {mode === 'compress' ? (
         <div className={styles.body}>
