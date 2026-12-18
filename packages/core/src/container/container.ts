@@ -156,7 +156,8 @@ export function readHeader(bytes: Uint8Array): ContainerHeader {
   }
   const length = readVarint(bytes, 1);
   if (!length) throw truncated();
-  let [originalLength, offset] = length;
+  const originalLength = length[0];
+  let offset = length[1];
   let checksum: number | undefined;
   if (preamble.hasChecksum) {
     if (offset + CHECKSUM_BYTES > bytes.length) throw truncated();
