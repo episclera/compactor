@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/static/img/logo.svg" width="96" alt="Circuit logo" />
+  <img src="docs/static/img/logo.svg" width="96" alt="Compactor logo" />
 </p>
 
-<h1 align="center">Circuit</h1>
+<h1 align="center">Compactor</h1>
 
 <p align="center">
   <b>Compress your data and save space.</b><br/>
@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="https://episclera.github.io/circuit">Docs</a> ·
-  <a href="https://episclera.github.io/circuit/docs/getting-started">Getting started</a> ·
-  <a href="https://episclera.github.io/circuit/docs/cli">CLI</a> ·
-  <a href="https://episclera.github.io/circuit/blog">Blog</a>
+  <a href="https://episclera.github.io/compactor">Docs</a> ·
+  <a href="https://episclera.github.io/compactor/docs/getting-started">Getting started</a> ·
+  <a href="https://episclera.github.io/compactor/docs/cli">CLI</a> ·
+  <a href="https://episclera.github.io/compactor/blog">Blog</a>
 </p>
 
 ---
 
 ```ts
-import { compress, decompress } from '@circuit/core';
+import { compress, decompress } from '@compactor/core';
 
 const packed = compress(JSON.stringify(settings)); // 'C9I6`aGo+']vk=j/(6#D…' — 983 → 281 characters
 decompress(packed);                                  // the exact original string
@@ -39,32 +39,32 @@ decompress(packed);                                  // the exact original strin
 ## Install
 
 ```sh
-npm install @circuit/core          # the library
-npm install --global @circuit/cli  # the `circuit` command
+npm install @compactor/core          # the library
+npm install --global @compactor/cli  # the `compactor` command
 ```
 
 ```sh
-circuit compress report.json               # → report.json.circuit
-circuit decompress report.json.circuit     # → report.json
-circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+compactor compress report.json               # → report.json.compactor
+compactor decompress report.json.compactor     # → report.json
+compactor compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 ```
 
-## The Circuit algorithm
+## The Compactor algorithm
 
-Circuit has two parts: a **dictionary** and a **math formula**. A compression stage in front of them
+Compactor has two parts: a **dictionary** and a **math formula**. A compression stage in front of them
 does the actual shrinking.
 
 ### 1. Compression: making the data smaller
 
 Before anything is written out, the data goes through two classic lossless steps:
 
-- **Matching repeats.** Circuit replaces text it has already seen with a short "copy N bytes from
+- **Matching repeats.** Compactor replaces text it has already seen with a short "copy N bytes from
   D bytes back" note. Logs, JSON keys and repeated words collapse into these notes.
-- **Adaptive coding.** Circuit learns which choices are common as it goes and spends a fraction of a
+- **Adaptive coding.** Compactor learns which choices are common as it goes and spends a fraction of a
   bit on likely ones and more bits on rare ones.
 
 This is where the size reduction comes from. If compressing wouldn't help, for example with random or
-already-compressed data, Circuit stores the bytes unchanged instead.
+already-compressed data, Compactor stores the bytes unchanged instead.
 
 ### 2. The dictionary: which symbols the output uses
 
@@ -80,7 +80,7 @@ the format and never changes.
 
 ### 3. The math formula: dividing by the dictionary size
 
-The compressed bytes are a big number. Circuit writes that number in the dictionary's symbols by
+The compressed bytes are a big number. Compactor writes that number in the dictionary's symbols by
 **dividing it by the dictionary size again and again**. Each remainder becomes one symbol and the
 quotient carries on. Decompressing multiplies back.
 
@@ -89,17 +89,17 @@ away, and `95 × 13 = 1235` doesn't give `1234` back. Keeping every remainder is
 lossless. It also means this step only re-spells the data in different symbols and can't shrink it.
 That's why the compression stage above does the shrinking.
 
-In practice Circuit works in fixed chunks (9 bytes → 11 symbols for the default dictionary, 99.9%
+In practice Compactor works in fixed chunks (9 bytes → 11 symbols for the default dictionary, 99.9%
 efficient), so it stays fast on large inputs.
 
 ### What it can and can't do
 
 No lossless method can make *every* input smaller. There are far more possible large files than short
-strings, so some inputs must stay large. Circuit is honest about this. Random or already-compressed
+strings, so some inputs must stay large. Compactor is honest about this. Random or already-compressed
 data (JPEG, ZIP, video) comes out the same size plus a few bytes of header, and very short strings can
 grow a little. On ordinary data it does well:
 
-| File | Original | gzip -9 | brotli | Circuit (level 6) |
+| File | Original | gzip -9 | brotli | Compactor (level 6) |
 |---|---:|---:|---:|---:|
 | English word list | 2.49 MB | 759 KB | 650 KB | **753 KB** |
 | `typescript.js` | 9.11 MB | 1.64 MB | 1.15 MB | **1.40 MB** (1.30 MB at level 9) |
@@ -109,15 +109,15 @@ grow a little. On ordinary data it does well:
 Sizes are for binary output. Text output is about 22% larger, which is the price of using only
 keyboard symbols.
 
-Read more in [How it works](https://episclera.github.io/circuit/docs/how-it-works) and the
-[format specification](https://episclera.github.io/circuit/docs/format).
+Read more in [How it works](https://episclera.github.io/compactor/docs/how-it-works) and the
+[format specification](https://episclera.github.io/compactor/docs/format).
 
 ## Packages
 
 | Package | What it is |
 |---|---|
-| [`@circuit/core`](packages/core) | The library: `compress`, `decompress`, `inspect`, streams |
-| [`@circuit/cli`](packages/cli) | The `circuit` command for files, pipes and values |
+| [`@compactor/core`](packages/core) | The library: `compress`, `decompress`, `inspect`, streams |
+| [`@compactor/cli`](packages/cli) | The `compactor` command for files, pipes and values |
 
 ## Development
 
@@ -127,11 +127,11 @@ npm run build && npm run lint && npm test
 npm run cli -- compress notes.txt   # run the CLI from your working tree
 npm run roundtrip -- some/file      # size and speed report for a file, all levels
 npm run example:basic               # also: bytes, url-safe, streams, errors
-npm run dev:docs                    # docs site at http://localhost:3000/circuit/
+npm run dev:docs                    # docs site at http://localhost:3000/compactor/
 ```
 
 Commits follow Conventional Commits; every push to `main` releases from CI. See
-[Contributing](https://episclera.github.io/circuit/docs/contributing).
+[Contributing](https://episclera.github.io/compactor/docs/contributing).
 
 ## License
 
