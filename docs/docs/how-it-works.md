@@ -12,7 +12,7 @@ You don't need any of this to use Circuit, but it helps to know what to expect. 
 three steps.
 
 ```text
-your data ──► 1. find repeats ──► 2. code them compactly ──► 3. write in symbols ──► "C8LO7Y,5+a4.0'"
+your data ──► 1. find repeats ──► 2. code them compactly ──► 3. write in symbols ──► "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 ```
 
 ## 1. Find repeats

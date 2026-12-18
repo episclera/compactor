@@ -24,8 +24,10 @@ circuit compress notes.txt              # writes notes.txt.circuit (keeps notes.
 circuit decompress notes.txt.circuit    # writes notes.txt
 circuit inspect notes.txt.circuit       # what's inside, without restoring it
 
-circuit compress --value "hello hello hello"     # prints a short text value
-circuit decompress --value "C8LO7Y,5+a4.0'"      # prints ABCD
+circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+# C8}nT)rh144B9lL(E@8U^0jp;x]#
+circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
+# tick tock tick tock tick tock tick tock tick tock tick tock
 
 cat app.log | circuit compress > app.log.circuit # pipes work both ways
 ```
@@ -104,7 +106,7 @@ compressed, so there's nothing else to choose.
 ```bash
 circuit decompress notes.txt.circuit            # notes.txt.circuit → notes.txt
 circuit decompress backup.circuit -o - | less   # read it without writing a file
-circuit decompress --value "C8LO7Y,5+a4.0'"
+circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 circuit decompress upload.circuit --max-size 50MB -o upload.bin
 ```
 

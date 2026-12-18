@@ -53,7 +53,7 @@ Try your working copy of the CLI without installing it. Everything after `--` go
 ```bash
 npm run cli -- compress README.md
 npm run cli -- inspect README.md.circuit
-npm run cli -- compress --value "hello hello hello"
+npm run cli -- compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 ```
 
 Check that a file round-trips at every level and see the sizes:

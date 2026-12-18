@@ -52,11 +52,11 @@ Want the command-line tool instead? See [CLI](./cli.md) (`npm install -g @circui
 ```ts
 import { compress, decompress } from '@circuit/core';
 
-const value = compress('ABCD');
-// → "C8LO7Y,5+a4.0'"
+const value = compress('tick tock tick tock tick tock tick tock tick tock tick tock');
+// → 'C8}nT)rh144B9lL(E@8U^0jp;x]#' (59 characters → 28)
 
 const original = decompress(value);
-// → 'ABCD'
+// → 'tick tock tick tock tick tock tick tock tick tock tick tock'
 ```
 
 That's the whole API for most apps. Prefer a single import? The default export has the same
@@ -65,12 +65,12 @@ functions:
 ```ts
 import circuit from '@circuit/core';
 
-circuit.decompress(circuit.compress('ABCD')); // 'ABCD'
+circuit.decompress(circuit.compress(text)); // text
 ```
 
 :::note Tiny inputs get longer, not shorter
-`'ABCD'` became 14 characters. Every value carries a small header (what it is and how to restore it)
-plus a checksum, so very short inputs grow. Compression pays off on anything with repetition: JSON,
+Every value carries a small header (what it is and how to restore it) plus a checksum, so a few
+characters with no repetition come out longer. Compression pays off on anything with repetition: JSON,
 logs, HTML, source code, CSV. A 5.6 KB JSON list of users becomes about 510 characters. See
 [How it works](./how-it-works.md#what-compresses-well) for what to expect.
 :::

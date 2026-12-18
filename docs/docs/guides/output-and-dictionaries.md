@@ -14,7 +14,7 @@ keywords: [circuit, url-safe compression, base94, text output, binary output, di
 column, a JSON field or a `localStorage` entry.
 
 ```ts
-compress(input);                      // string, e.g. "C8LO7Y,5+a4.0'"
+compress(input);                      // string, e.g. "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 compress(input, { output: 'bytes' }); // Uint8Array
 ```
 
