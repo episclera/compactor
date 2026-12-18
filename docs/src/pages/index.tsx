@@ -106,7 +106,11 @@ export default function Home(): ReactNode {
           <Link className={clsx(styles.cta, styles.ctaPrimary)} to="/docs/getting-started">
             Get Started
           </Link>
-          <Link className={clsx(styles.cta, styles.ctaSecondary)} href="#playground">
+          {/* `pathname://` skips the broken-anchor check, which only indexes Markdown headings. */}
+          <Link
+            className={clsx(styles.cta, styles.ctaSecondary)}
+            href="pathname:///circuit/#playground"
+          >
             Try it
           </Link>
           <Link

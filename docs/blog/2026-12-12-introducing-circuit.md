@@ -61,7 +61,7 @@ It never overwrites a file without `--force` and never leaves half-written files
 No lossless compressor shrinks everything. Random data and already-compressed files (JPEG, MP4,
 ZIP) stay the same size plus a few bytes, and very short strings grow a little because of the
 header. Text, JSON, logs and code usually shrink 3–10×. Try your own data in the
-[playground](/#playground).
+[playground](pathname:///circuit/#playground).
 
 ## Get started
 

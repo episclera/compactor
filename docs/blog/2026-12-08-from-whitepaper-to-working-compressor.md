@@ -4,7 +4,8 @@ title: From Whitepaper to Working Compressor
 authors: [gheorghe]
 tags: [design]
 description: How Circuit's original idea — divide a big number, multiply it back — became a real lossless compressor, and what we learned about remainders along the way.
-keywords: [circuit, compression, whitepaper, lossless, base94, lz77, range coding, pigeonhole principle]
+keywords:
+  [circuit, compression, whitepaper, lossless, base94, lz77, range coding, pigeonhole principle]
 ---
 
 Circuit started as a short whitepaper with a bold idea: map each character to a number, divide the
@@ -33,12 +34,12 @@ to about as much as the original. Division moved the information around; it didn
 This isn't a quirk of the example. It's a law: **no lossless method can make every input
 smaller.** There are more possible long inputs than short outputs, so if every input had a shorter
 code, two inputs would have to share one and you couldn't tell them apart when decompressing. This
-is the *pigeonhole principle*, and it's why "compress anything to a few symbols" can't exist, for
+is the _pigeonhole principle_, and it's why "compress anything to a few symbols" can't exist, for
 Circuit or anyone else.
 
 ## Where the idea lives on
 
-Repeated division *with every remainder kept* turns out to be exactly the right tool for a different
+Repeated division _with every remainder kept_ turns out to be exactly the right tool for a different
 job: **writing bytes as symbols.** Divide a number by 94 again and again, and each remainder is a
 digit in base 94, one of 94 keyboard symbols. Multiply back and you get the bytes. It's lossless and
 nearly perfectly efficient: Circuit packs 9 bytes into 11 symbols.
