@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the working-tree `circuit` CLI with whatever arguments you pass:
+# Runs the working-tree `compactor` CLI with whatever arguments you pass:
 #   npm run cli -- compress notes.txt
 #   npm run cli -- compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 #   echo "piped" | npm run cli --silent -- compress --text

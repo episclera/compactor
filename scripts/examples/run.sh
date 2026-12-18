@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs one example from examples/ against the working-tree @circuit/core:
+# Runs one example from examples/ against the working-tree @compactor/core:
 #   bash scripts/examples/run.sh basic      (or: npm run example:basic)
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../utils/build.sh"

@@ -1,4 +1,4 @@
-// Round-trip report for scripts/dev/roundtrip.sh. Uses the built @circuit/core from this checkout.
+// Round-trip report for scripts/dev/roundtrip.sh. Uses the built @compactor/core from this checkout.
 import { readFileSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { compress, decompress } from '../../packages/core/dist/index.js';

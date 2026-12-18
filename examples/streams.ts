@@ -5,11 +5,11 @@ import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable, Writable } from 'node:stream';
-import { createCompressStream, createDecompressStream } from '@circuit/core';
+import { createCompressStream, createDecompressStream } from '@compactor/core';
 
-const dir = await mkdtemp(join(tmpdir(), 'circuit-example-'));
+const dir = await mkdtemp(join(tmpdir(), 'compactor-example-'));
 const original = join(dir, 'app.log');
-const compressed = `${original}.circuit`;
+const compressed = `${original}.compactor`;
 const restored = join(dir, 'app.restored.log');
 
 // A ~10 MB log file to play with.

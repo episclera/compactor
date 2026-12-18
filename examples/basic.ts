@@ -1,6 +1,6 @@
 // npm run example:basic
 // Compress a string, store or send the result anywhere text goes, and get the string back.
-import { compress, decompress, inspect } from '@circuit/core';
+import { compress, decompress, inspect } from '@compactor/core';
 
 const message = JSON.stringify({
   user: 'ada',

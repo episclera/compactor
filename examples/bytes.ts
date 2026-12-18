@@ -1,6 +1,6 @@
 // npm run example:bytes
 // Bytes in, bytes out — and binary output when the value goes into a file or a binary column.
-import { compress, decompress } from '@circuit/core';
+import { compress, decompress } from '@compactor/core';
 
 const pixels = new Uint8Array(64 * 64 * 4);
 for (let i = 0; i < pixels.length; i += 4) pixels.set([30, 144, 255, 255], i); // a blue square

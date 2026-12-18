@@ -1,6 +1,6 @@
 # Examples
 
-Small, runnable programs showing how to use `@circuit/core`. Run any of them from the repo root —
+Small, runnable programs showing how to use `@compactor/core`. Run any of them from the repo root —
 the launcher builds the library from your working tree first:
 
 | Example | Command | Shows |

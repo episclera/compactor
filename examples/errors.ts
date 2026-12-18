@@ -1,9 +1,9 @@
 // npm run example:errors
-// Every failure is a CircuitError with a stable `code` and a message that says what to do.
-import { compress, decompress, isCircuitError } from '@circuit/core';
+// Every failure is a CompactorError with a stable `code` and a message that says what to do.
+import { compress, decompress, isCompactorError } from '@compactor/core';
 
 const attempts: [string, () => unknown][] = [
-  ['not a Circuit value', () => decompress('hello world')],
+  ['not a Compactor value', () => decompress('hello world')],
   ['a character changed in transit', () => decompress(compress('some text').replace(/.$/, ' '))],
   [
     'cut off while copying',
@@ -21,7 +21,7 @@ for (const [label, attempt] of attempts) {
   try {
     attempt();
   } catch (error) {
-    if (!isCircuitError(error)) throw error;
+    if (!isCompactorError(error)) throw error;
     console.log(`${label}\n  code:    ${error.code}\n  message: ${error.message}\n`);
   }
 }

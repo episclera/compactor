@@ -1,6 +1,6 @@
 // npm run example:url-safe
 // Put state in a URL: the url-safe dictionary uses only characters that never need escaping.
-import { compress, decompress } from '@circuit/core';
+import { compress, decompress } from '@compactor/core';
 
 const filters = {
   search: 'wireless headphones',

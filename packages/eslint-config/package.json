@@ -1,5 +1,5 @@
 {
-  "name": "@circuit/eslint-config",
+  "name": "@compactor/eslint-config",
   "version": "0.0.0",
   "private": true,
   "type": "module",

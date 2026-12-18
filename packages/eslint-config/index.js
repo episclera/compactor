@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 /**
- * Shared flat ESLint base for every Circuit workspace.
+ * Shared flat ESLint base for every Compactor workspace.
  * Each workspace re-exports this and layers local overrides.
  */
 export default tseslint.config(

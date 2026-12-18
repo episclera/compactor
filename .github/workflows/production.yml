@@ -111,7 +111,7 @@ jobs:
         run: git push origin HEAD:main
       # The dry-run pack prints each tarball's file list into the log before it goes out.
       - if: ${{ steps.released.outputs.released == 'true' }}
-        run: npm pack --dry-run -w @circuit/core -w @circuit/cli && npm run release
+        run: npm pack --dry-run -w @compactor/core -w @compactor/cli && npm run release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

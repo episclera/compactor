@@ -4,7 +4,7 @@
 // commit exists; without it, npm only refuses at publish, after that commit is already on main.
 import { execFileSync } from 'node:child_process';
 
-const PACKAGES = ['@circuit/core', '@circuit/cli'];
+const PACKAGES = ['@compactor/core', '@compactor/cli'];
 
 const version = process.argv[2];
 if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version ?? '')) {

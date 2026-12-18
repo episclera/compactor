@@ -1,4 +1,4 @@
-# Working with Claude Code — Circuit
+# Working with Claude Code — Compactor
 
 This repo follows the `ai-utils` `shared-lib-structure` guardrails (which build on `project-structure`).
 Key rules for any AI assistant working here:
@@ -10,8 +10,8 @@ Key rules for any AI assistant working here:
   branch); a human pushes. CI is the only actor that publishes.
 - **Never create git branches** unless the user explicitly asks for one.
 - **Never interactive logins** or anything needing credentials — surface the command for the user.
-- **Keep the docs in sync with the public API.** Any change to what `@circuit/core` exports (functions,
-  options, `CircuitErrorCode`s, `CompressedInfo` fields) or to a CLI command/flag updates the
+- **Keep the docs in sync with the public API.** Any change to what `@compactor/core` exports (functions,
+  options, `CompactorErrorCode`s, `CompressedInfo` fields) or to a CLI command/flag updates the
   Docusaurus site under `docs/` in the same change — the guide that covers it, `api-reference`, `cli`,
   `errors` — and the package READMEs. Register new pages in `docs/sidebars.ts`.
 - **Check every link you add or edit** in `docs/` or a README: doc routes must point at real pages
@@ -32,20 +32,20 @@ attention** (a judgement call made on the user's behalf, a manual step like runn
 - **The format is a public contract.** `packages/core/src/constants/format.ts` documents the byte
   layout; `dictionary/dictionary.ts` freezes each dictionary's symbol order and marker. Any change to
   either must bump `FORMAT_VERSION` and keep decoding every older version. The golden values in
-  `circuit.test.ts` must never change for an existing format — if they fail, the change broke
+  `compactor.test.ts` must never change for an existing format — if they fail, the change broke
   compatibility. A new dictionary is fine; editing an existing one is not.
 - **Values are self-describing.** Everything `decompress` needs (format, method, dictionary, original
   type, checksum) lives in the value. Never add a decompress option that changes *how* a value is
   decoded; `maxOutputBytes` is a safety limit, not a format setting.
 - **Lean, friendly API.** `compress`, `decompress`, `inspect` and the two stream factories are the
   surface. Prefer extending an existing option over adding a function. One option per thing.
-- **Zero runtime dependencies in `@circuit/core`**, and it stays runtime-agnostic: no `node:*` imports
+- **Zero runtime dependencies in `@compactor/core`**, and it stays runtime-agnostic: no `node:*` imports
   (or Node globals like `Buffer`) in `packages/core/src` outside tests, so it runs in browsers, Deno,
   Bun and workers. The CLI may use Node freely. Add a dev dependency only when writing it ourselves
   would clearly be worse.
-- **Every error is a `CircuitError` with a stable `code` and a helpful message**: what happened, in
+- **Every error is a `CompactorError` with a stable `code` and a helpful message**: what happened, in
   plain words, and what to do about it. Never let a raw `RangeError`/`TypeError` escape the public
-  API. Adding a code means updating `CircuitErrorCode`, the errors guide and the API reference.
+  API. Adding a code means updating `CompactorErrorCode`, the errors guide and the API reference.
 - **`constants/` is the source of truth for defaults and bounds** (`DEFAULT_*` for caller-overridable
   defaults, plain SCREAMING_CASE for fixed bounds). Never inline one.
 - **Erasable TypeScript only** (`erasableSyntaxOnly`): no enums, namespaces or parameter properties,

@@ -7,8 +7,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const PACKAGES = {
-  '@circuit/core': 'packages/core',
-  '@circuit/cli': 'packages/cli',
+  '@compactor/core': 'packages/core',
+  '@compactor/cli': 'packages/cli',
 };
 const DEP_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
 
