@@ -2,7 +2,7 @@
   "name": "circuit-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "Shrink your data into short strings you can paste anywhere.",
+  "description": "Compress your data and save space.",
   "license": "MIT",
   "type": "module",
   "engines": {

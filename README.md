@@ -5,7 +5,7 @@
 <h1 align="center">Circuit</h1>
 
 <p align="center">
-  <b>Shrink your data into short strings you can paste anywhere.</b><br/>
+  <b>Compress your data and save space.</b><br/>
   Zero dependencies · Node, browsers, Deno, Bun · Library and CLI
 </p>
 
@@ -25,9 +25,12 @@ const packed = compress(JSON.stringify(settings)); // 'C9I6`aGo+']vk=j/(6#D…' 
 decompress(packed);                                  // the exact original string
 ```
 
-- **Real compression.** Text, JSON, logs and source code typically get 3–10× smaller.
-- **Paste-safe output.** The result is made only of letters, digits and keyboard symbols, so you can
-  put it in JSON, a text column, an email or (with the `url-safe` dictionary) a URL.
+- **Save space.** Text, JSON, logs and source code typically get 3–10× smaller.
+- **Fast.** Small values compress in microseconds; files at megabytes per second.
+- **Lossless and reliable.** You get back exactly what you put in, and a built-in checksum catches
+  damage.
+- **Binary or text.** A compact binary value for files, or plain text for text columns, JSON and (with
+  the `url-safe` dictionary) URLs.
 - **Self-describing.** Each value records how it was made, so `decompress` needs no options and gives
   back the original type: strings as strings, bytes as bytes.
 - **Any size.** Streams compress huge files with flat memory use.

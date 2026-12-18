@@ -1,6 +1,6 @@
 # @circuit/cli
 
-**Shrink your data into short strings you can paste anywhere.** From your terminal.
+**Compress your data and save space.** From your terminal.
 
 The `circuit` command: compress and decompress files, pipes and values from your terminal, powered by
 [`@circuit/core`](https://www.npmjs.com/package/@circuit/core).

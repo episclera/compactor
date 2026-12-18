@@ -1,7 +1,7 @@
 {
   "name": "@circuit/core",
   "version": "0.0.0",
-  "description": "Shrink your data into short strings you can paste anywhere.",
+  "description": "Compress your data and save space.",
   "license": "MIT",
   "homepage": "https://github.com/episclera/circuit#readme",
   "repository": {

@@ -1,7 +1,7 @@
 {
   "name": "@circuit/cli",
   "version": "0.0.0",
-  "description": "Shrink your data into short strings you can paste anywhere — from your terminal. The `circuit` command for files, pipes and values.",
+  "description": "Compress your data and save space — from your terminal. The `circuit` command for files, folders of logs, pipes and values.",
   "license": "MIT",
   "homepage": "https://github.com/episclera/circuit#readme",
   "repository": {

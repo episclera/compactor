@@ -1,6 +1,6 @@
 # @circuit/core
 
-**Shrink your data into short strings you can paste anywhere.**
+**Compress your data and save space.**
 
 Lossless compression whose output is a short, self-describing string of plain keyboard symbols — safe
 to store in a text column, put in JSON or a URL. Zero dependencies; runs in Node, browsers, Deno, Bun
