@@ -4,11 +4,10 @@ import {
   DEFAULT_LEVEL,
   KIND_BYTES,
   KIND_TEXT,
-  MAX_LEVEL,
-  MIN_LEVEL,
+  METHOD_BLOCKS,
   METHOD_LZ,
 } from './constants/index.ts';
-import { pack, readHeader, unpack } from './container/container.ts';
+import { originalSize, pack, readHeader, unpack } from './container/container.ts';
 import {
   DEFAULT_DICTIONARY_NAME,
   DICTIONARIES,
@@ -27,11 +26,17 @@ import type {
   DecompressOptions,
   TextOutputOptions,
 } from './options.ts';
+import {
+  assertOptionsObject,
+  formatValue,
+  resolveChecksum,
+  resolveLevel,
+  resolveMaxOutputBytes,
+} from './options-validation.ts';
 import { describeChar, describeType } from './util/describe.ts';
 import { utf8Decode, utf8Encode } from './util/utf8.ts';
 
 const COMPRESS_OPTIONS = ['level', 'dictionary', 'checksum', 'output'] as const;
-const DECOMPRESS_OPTIONS = ['maxOutputBytes'] as const;
 
 /**
  * Compresses a string or bytes into a self-describing value: everything needed to restore it
@@ -86,7 +91,7 @@ export function decompress<T extends string | Uint8Array = string | Uint8Array>(
   compressed: Compressed<T> | CompressedBytes<T>,
   options: DecompressOptions = {},
 ): T {
-  const maxOutputBytes = resolveMaxOutputBytes(options);
+  const maxOutputBytes = resolveMaxOutputBytes(options, 'decompress');
   const { kind, data } = unpack(toPacked(compressed, 'decompress'), maxOutputBytes);
   return (kind === KIND_TEXT ? utf8Decode(data) : data) as T;
 }
@@ -97,15 +102,17 @@ export function inspect(compressed: Compressed | CompressedBytes): CompressedInf
   const header = readHeader(packed);
   const isText = typeof compressed === 'string';
   const compressedLength = isText ? compressed.trim().length : packed.length;
+  const originalBytes = originalSize(packed);
   return {
     format: header.version,
-    method: header.method === METHOD_LZ ? 'lz' : 'stored',
+    method:
+      header.method === METHOD_BLOCKS ? 'stream' : header.method === METHOD_LZ ? 'lz' : 'stored',
     original: header.kind === KIND_TEXT ? 'text' : 'bytes',
-    originalBytes: header.originalLength,
+    originalBytes,
     output: isText ? 'text' : 'bytes',
     dictionary: isText ? dictionaryOf(compressed.trim()).name : null,
     compressedLength,
-    ratio: header.originalLength === 0 ? Infinity : compressedLength / header.originalLength,
+    ratio: originalBytes === 0 ? Infinity : compressedLength / originalBytes,
     checksum: header.checksum !== undefined,
   };
 }
@@ -153,19 +160,6 @@ function resolveCompressOptions(options: CompressOptions): CompressSettings {
   assertOptionsObject(options, 'compress', COMPRESS_OPTIONS);
   const { level = DEFAULT_LEVEL, checksum = DEFAULT_CHECKSUM, output = 'text' } = options;
 
-  if (!Number.isInteger(level) || level < MIN_LEVEL || level > MAX_LEVEL) {
-    throw new CircuitError(
-      'INVALID_OPTION',
-      `Option \`level\` must be a whole number from ${MIN_LEVEL} (fastest) to ${MAX_LEVEL} ` +
-        `(smallest), but received ${formatValue(level)}.`,
-    );
-  }
-  if (typeof checksum !== 'boolean') {
-    throw new CircuitError(
-      'INVALID_OPTION',
-      `Option \`checksum\` must be true or false, but received ${formatValue(checksum)}.`,
-    );
-  }
   if (output !== 'text' && output !== 'bytes') {
     throw new CircuitError(
       'INVALID_OPTION',
@@ -180,39 +174,7 @@ function resolveCompressOptions(options: CompressOptions): CompressSettings {
     );
   }
   const dictionary = resolveDictionary(options.dictionary ?? DEFAULT_DICTIONARY_NAME);
-  return { level, checksum, output, dictionary };
-}
-
-function resolveMaxOutputBytes(options: DecompressOptions): number {
-  assertOptionsObject(options, 'decompress', DECOMPRESS_OPTIONS);
-  const { maxOutputBytes } = options;
-  if (maxOutputBytes === undefined) return Infinity;
-  if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 0) {
-    throw new CircuitError(
-      'INVALID_OPTION',
-      `Option \`maxOutputBytes\` must be a whole number of bytes (0 or more), but received ` +
-        `${formatValue(maxOutputBytes)}.`,
-    );
-  }
-  return maxOutputBytes;
-}
-
-function assertOptionsObject(options: unknown, method: string, known: readonly string[]): void {
-  if (typeof options !== 'object' || options === null || Array.isArray(options)) {
-    throw new CircuitError(
-      'INVALID_OPTION',
-      `The options of ${method}() must be an object, but received ${describeType(options)}.`,
-    );
-  }
-  for (const key of Object.keys(options)) {
-    if (!known.includes(key)) {
-      const list = known.map((name) => `\`${name}\``).join(', ');
-      throw new CircuitError(
-        'INVALID_OPTION',
-        `Unknown option \`${key}\` for ${method}(). Valid options: ${list}.`,
-      );
-    }
-  }
+  return { level: resolveLevel(level), checksum: resolveChecksum(checksum), output, dictionary };
 }
 
 function invalidInput(input: unknown): CircuitError {
@@ -230,10 +192,4 @@ function invalidInput(input: unknown): CircuitError {
     'INVALID_INPUT',
     `compress() expects a string or a Uint8Array, but received ${describeType(input)}.${hint}`,
   );
-}
-
-function formatValue(value: unknown): string {
-  if (typeof value === 'string') return `'${value}'`;
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
-  return describeType(value);
 }

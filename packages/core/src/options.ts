@@ -34,6 +34,14 @@ export interface BytesOutputOptions extends Omit<CompressOptions, 'dictionary'> 
   readonly output: 'bytes';
 }
 
+/** Options of `createCompressStream()`. Streams always produce binary output. */
+export interface StreamCompressOptions {
+  /** 1 (fastest) to 9 (smallest). Default 6. */
+  readonly level?: CompressionLevel;
+  /** Store a CRC-32 per block so damage is detected. Default `true`. */
+  readonly checksum?: boolean;
+}
+
 export interface DecompressOptions {
   /**
    * Refuse values that would decompress to more than this many bytes (checked before any work is
@@ -61,8 +69,11 @@ export type CompressedBytes<T extends string | Uint8Array = string | Uint8Array>
 export interface CompressedInfo {
   /** Container format version. */
   readonly format: number;
-  /** `'lz'` when compressed, `'stored'` when compressing wouldn't have saved space. */
-  readonly method: 'lz' | 'stored';
+  /**
+   * `'lz'` when compressed, `'stored'` when compressing wouldn't have saved space, `'stream'` when
+   * written by `createCompressStream()` (compressed in blocks).
+   */
+  readonly method: 'lz' | 'stored' | 'stream';
   /** What `decompress` returns: the original was a string or bytes. */
   readonly original: 'text' | 'bytes';
   /** Size of the original in bytes (UTF-8 for text). */
