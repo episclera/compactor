@@ -1,0 +1,9 @@
+# Belt-and-braces: `files` in package.json is the real whitelist.
+src/
+**/*.test.ts
+tsconfig*.json
+eslint.config.mjs
+coverage/
+node_modules/
+.env*
+.npmrc

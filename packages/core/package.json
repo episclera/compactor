@@ -1,0 +1,57 @@
+{
+  "name": "@circuit/core",
+  "version": "0.0.0",
+  "description": "Lossless compression that turns any text or binary value into a short, self-describing string of plain English-keyboard symbols. Zero dependencies.",
+  "license": "MIT",
+  "homepage": "https://github.com/episclera/circuit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/episclera/circuit.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/episclera/circuit/issues"
+  },
+  "keywords": [
+    "compression",
+    "compress",
+    "decompress",
+    "lossless",
+    "lz77",
+    "range-coder",
+    "base94",
+    "encoding",
+    "string",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit && eslint src",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@circuit/eslint-config": "*"
+  }
+}
