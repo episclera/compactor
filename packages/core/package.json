@@ -1,6 +1,6 @@
 {
   "name": "@compactor/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Compress your data and save space.",
   "license": "MIT",
   "homepage": "https://github.com/episclera/compactor#readme",

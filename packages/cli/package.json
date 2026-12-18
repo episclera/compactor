@@ -1,6 +1,6 @@
 {
   "name": "@compactor/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Compress your data and save space — from your terminal. The `compactor` command for files, folders of logs, pipes and values.",
   "license": "MIT",
   "homepage": "https://github.com/episclera/compactor#readme",
@@ -49,7 +49,7 @@
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@compactor/core": "^0.0.0"
+    "@compactor/core": "^0.1.0"
   },
   "devDependencies": {
     "@compactor/eslint-config": "*"
