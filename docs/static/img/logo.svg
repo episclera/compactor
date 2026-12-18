@@ -1,25 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Circuit">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Compactor">
   <defs>
-    <linearGradient id="ccg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="cpg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#A9D8B8"/>
       <stop offset="1" stop-color="#6FA184"/>
     </linearGradient>
   </defs>
   <!-- Rounded tile in the brand green. -->
-  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#ccg)"/>
-  <!-- Two concentric traces bent into a "C", with 45° corners like a printed circuit board. -->
-  <g fill="none" stroke="#1B1F1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 10.5 H17 L10.5 17 V23 L17 29.5 H28"/>
-    <path d="M25 15.5 H19 L15.5 19 V21 L19 24.5 H25"/>
-    <!-- The pin entering the opening: the circuit closing. -->
-    <path d="M21.5 20 H28.5"/>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#cpg)"/>
+  <!-- Two chevrons pressing inward: the compactor. -->
+  <g fill="none" stroke="#1B1F1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 11.5 L14 20 L8.5 28.5"/>
+    <path d="M31.5 11.5 L26 20 L31.5 28.5"/>
   </g>
-  <!-- Light pads (via holes) at the trace ends. -->
+  <!-- The data between them, squeezed into a tight stack of blocks. -->
   <g fill="#F2F3F1" stroke="#1B1F1D" stroke-width="1.2">
-    <circle cx="29" cy="10.5" r="2.4"/>
-    <circle cx="29" cy="29.5" r="2.4"/>
-    <circle cx="26" cy="15.5" r="1.9"/>
-    <circle cx="26" cy="24.5" r="1.9"/>
-    <circle cx="29.5" cy="20" r="2.1"/>
+    <rect x="16.5" y="12.5" width="7" height="4" rx="1"/>
+    <rect x="16.5" y="18" width="7" height="4" rx="1"/>
+    <rect x="16.5" y="23.5" width="7" height="4" rx="1"/>
   </g>
 </svg>

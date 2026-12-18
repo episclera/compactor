@@ -2,8 +2,8 @@
 id: brandbook
 title: Brandbook
 sidebar_label: Brandbook
-description: The Circuit logo, colours and how to use them.
-keywords: [circuit, brand, logo, colours]
+description: The Compactor logo, colours and how to use them.
+keywords: [compactor, brand, logo, colours]
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -13,11 +13,10 @@ import { Swatch, SwatchGrid } from '@site/src/components/Swatch';
 
 ## The mark
 
-<img src={useBaseUrl('/img/logo.svg')} alt="The Circuit logo" width="120" />
+<img src={useBaseUrl('/img/logo.svg')} alt="The Compactor logo" width="120" />
 
-Two printed-circuit traces bend into a **C**: data flowing in, folded tight. Round pads sit at
-the trace ends, and a short pin enters the opening, closing the circuit. The 45° corners are how
-traces are routed on a real circuit board.
+Two chevrons press inward on a tight stack of blocks: your data, squeezed into less space. The mark
+sits on a rounded tile in the brand green, with the chevrons in ink and the blocks in paper white.
 
 Files (in `docs/static/img/`):
 
@@ -30,8 +29,8 @@ Files (in `docs/static/img/`):
 - Keep clear space around the mark of at least a quarter of its width.
 - Don't recolour, rotate, stretch or add effects to it.
 - Show it at 16 px or larger; below that, use the favicon.
-- On busy backgrounds, place the full tile (it has its own background) rather than the traces alone.
-- Write the name as **Circuit**, with a capital C. Packages are `@circuit/core` and `@circuit/cli`.
+- On busy backgrounds, place the full tile (it has its own background) rather than the chevrons alone.
+- Write the name as **Compactor**, with a capital C. Packages are `@compactor/core` and `@compactor/cli`.
 
 ## Colours
 
@@ -39,13 +38,13 @@ Files (in `docs/static/img/`):
   <Swatch name="Sage" hex="#A9D8B8" role="Brand, primary buttons, the logo tile" />
   <Swatch name="Forest" hex="#6FA184" role="Links, headings and hover on light surfaces" />
   <Swatch name="Sky" hex="#8FB8D8" role="Accents and info callouts" />
-  <Swatch name="Ink" hex="#1B1F1D" role="Body text (light mode), the logo traces" />
-  <Swatch name="Paper" hex="#F2F3F1" role="Page background (light mode), the logo pads" />
+  <Swatch name="Ink" hex="#1B1F1D" role="Body text (light mode), the logo chevrons" />
+  <Swatch name="Paper" hex="#F2F3F1" role="Page background (light mode), the logo blocks" />
   <Swatch name="Night" hex="#171A19" role="Page background (dark mode)" />
 </SwatchGrid>
 
 In dark mode links and highlights switch to Sage (`#A9D8B8`) on Night. The palette is shared with
-PortQueue; every colour lives in one place, `docs/src/css/theme.css`, as `--cc-*` variables.
+PortQueue; every colour lives in one place, `docs/src/css/theme.css`, as `--cp-*` variables.
 
 ## Type
 

@@ -1,7 +1,7 @@
 # Brand assets
 
-- `logo.svg` — the Circuit mark: two printed-circuit traces bent into a "C", with round pads at
-  the ends and a pin entering the opening. 40×40 viewBox, scales cleanly to any size.
+- `logo.svg` — the Compactor mark: two chevrons pressing inward on a stack of three blocks, on the
+  brand-green tile. 40×40 viewBox, scales cleanly to any size.
 - `favicon.svg` — the same mark, used as the browser tab icon.
 - `social-card.svg` — the 1200×630 Open Graph / Twitter card (logo, name, tagline, install line).
 - `social-card.png` — the same card rasterised (social sites need a bitmap). Regenerate after editing
