@@ -1,0 +1,56 @@
+{
+  "name": "@circuit/cli",
+  "version": "0.0.0",
+  "description": "The `circuit` command: compress and decompress files, pipes and values from your terminal.",
+  "license": "MIT",
+  "homepage": "https://github.com/episclera/circuit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/episclera/circuit.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/episclera/circuit/issues"
+  },
+  "keywords": [
+    "compression",
+    "cli",
+    "compress",
+    "decompress",
+    "lossless"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "circuit": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "lint": "tsc --noEmit && eslint src",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@circuit/core": "^0.0.0"
+  },
+  "devDependencies": {
+    "@circuit/eslint-config": "*"
+  }
+}
