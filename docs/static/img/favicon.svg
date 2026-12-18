@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Circuit">
+  <defs>
+    <linearGradient id="ccg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14B3A3"/>
+      <stop offset="1" stop-color="#0B6F66"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded tile in the brand teal. -->
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#ccg)"/>
+  <!-- Two concentric traces bent into a "C", with 45° corners like a printed circuit board. -->
+  <g fill="none" stroke="#EFFBF9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 10.5 H17 L10.5 17 V23 L17 29.5 H28"/>
+    <path d="M25 15.5 H19 L15.5 19 V21 L19 24.5 H25"/>
+    <!-- The pin entering the opening: the circuit closing. -->
+    <path d="M21.5 20 H28.5"/>
+  </g>
+  <!-- Copper pads (via holes) at the trace ends. -->
+  <g fill="#F0A057" stroke="#0B6F66" stroke-width="1.2">
+    <circle cx="29" cy="10.5" r="2.4"/>
+    <circle cx="29" cy="29.5" r="2.4"/>
+    <circle cx="26" cy="15.5" r="1.9"/>
+    <circle cx="26" cy="24.5" r="1.9"/>
+    <circle cx="29.5" cy="20" r="2.1"/>
+  </g>
+</svg>
