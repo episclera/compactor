@@ -27,7 +27,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   margin: 0;
-  color: var(--cc-color-brand-hover);
+  color: var(--cp-color-brand-hover);
 }
 
 .heroTagline {
@@ -63,33 +63,33 @@
 .cta:hover {
   text-decoration: none;
   transform: translateY(-1px);
-  border-color: var(--cc-color-brand);
+  border-color: var(--cp-color-brand);
 }
 
 /* On the green primary fill, text is always the near-black brand text (never white),
    in both light and dark themes; the surface secondary follows the theme text colour. */
 .ctaPrimary,
 .ctaPrimary:hover {
-  color: var(--cc-color-on-brand);
+  color: var(--cp-color-on-brand);
 }
 
 .ctaPrimary {
-  border: 1px solid var(--cc-color-brand);
-  background: var(--cc-color-brand);
+  border: 1px solid var(--cp-color-brand);
+  background: var(--cp-color-brand);
 }
 
 .ctaPrimary:hover {
-  background: var(--cc-color-brand-hover);
+  background: var(--cp-color-brand-hover);
 }
 
 .ctaSecondary,
 .ctaSecondary:hover {
-  color: var(--cc-color-text);
-  background: var(--cc-color-surface);
+  color: var(--cp-color-text);
+  background: var(--cp-color-surface);
 }
 
 .ctaSecondary {
-  border: 1px solid var(--cc-color-border);
+  border: 1px solid var(--cp-color-border);
 }
 
 .section {
@@ -138,8 +138,8 @@
   flex-direction: column;
   padding: 1.6rem;
   border-radius: 16px;
-  background: var(--cc-color-surface);
-  border: 1px solid var(--cc-color-border);
+  background: var(--cp-color-surface);
+  border: 1px solid var(--cp-color-border);
   box-shadow: var(--ifm-global-shadow-md);
   transition:
     transform 200ms ease,
@@ -162,7 +162,7 @@
   font-size: 1.75rem;
   margin-bottom: 0.5rem;
   display: block;
-  color: var(--cc-color-brand-hover);
+  color: var(--cp-color-brand-hover);
 }
 
 .featureTitle {
@@ -182,12 +182,12 @@
   align-self: flex-start;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--cc-color-brand-hover);
+  color: var(--cp-color-brand-hover);
 }
 
 .featureLink:hover {
   text-decoration: none;
-  color: var(--cc-color-brand);
+  color: var(--cp-color-brand);
 }
 
 .featureIcon svg {

@@ -2,8 +2,8 @@
 id: compression-levels
 title: Compression Levels
 sidebar_label: Compression Levels
-description: Trade speed for size with Circuit's compression levels 1 to 9.
-keywords: [circuit, compression level, speed, ratio]
+description: Trade speed for size with Compactor's compression levels 1 to 9.
+keywords: [compactor, compression level, speed, ratio]
 ---
 
 # Compression Levels
@@ -44,5 +44,5 @@ inputs (a few KB) all levels give nearly the same result.
 The constants are exported if you want to build a setting around them:
 
 ```ts
-import { MIN_LEVEL, DEFAULT_LEVEL, MAX_LEVEL } from '@circuit/core'; // 1, 6, 9
+import { MIN_LEVEL, DEFAULT_LEVEL, MAX_LEVEL } from '@compactor/core'; // 1, 6, 9
 ```

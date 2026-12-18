@@ -14,7 +14,7 @@ const team: Member[] = [
   {
     name: 'Gheorghe Gherciu',
     role: 'Creator & Lead Engineer',
-    bio: 'Designed and built Circuit — the compression engine, the self-describing format, the CLI and these docs.',
+    bio: 'Designed and built Compactor — the compression engine, the self-describing format, the CLI and these docs.',
     initials: 'GG',
     links: [{ label: 'GitHub', href: 'https://github.com/episclera' }],
   },

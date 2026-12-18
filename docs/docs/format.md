@@ -2,18 +2,18 @@
 id: format
 title: Format
 sidebar_label: Format
-description: The byte layout of Circuit values, for writing a decoder in another language or debugging stored values.
-keywords: [circuit format, specification, byte layout, container, base94]
+description: The byte layout of Compactor values, for writing a decoder in another language or debugging stored values.
+keywords: [compactor format, specification, byte layout, container, base94]
 ---
 
 # Format
 
-This page describes how a Circuit value is laid out, byte by byte. You only need it to write a
+This page describes how a Compactor value is laid out, byte by byte. You only need it to write a
 decoder in another language or to debug a stored value. Day to day, [`inspect()`](./api-reference.md#inspect)
 tells you the same things.
 
 The format is **versioned and stable**: every value made by format 1 will always decompress with
-later versions of Circuit.
+later versions of Compactor.
 
 ## Text values
 
@@ -99,7 +99,7 @@ LZMA family of coders: 11-bit probabilities, adaptation shift 5, 32-bit range). 
   for slots 4–13, and direct bits plus a 4-bit reverse "align" tree for slots 14 and up.
 
 The reference decoder is about 150 lines:
-[`packages/core/src/engine/lz-decoder.ts`](https://github.com/episclera/circuit/blob/main/packages/core/src/engine/lz-decoder.ts)
+[`packages/core/src/engine/lz-decoder.ts`](https://github.com/episclera/compactor/blob/main/packages/core/src/engine/lz-decoder.ts)
 and
-[`range-coder.ts`](https://github.com/episclera/circuit/blob/main/packages/core/src/engine/range-coder.ts).
+[`range-coder.ts`](https://github.com/episclera/compactor/blob/main/packages/core/src/engine/range-coder.ts).
 It's the authoritative description of the bit stream.

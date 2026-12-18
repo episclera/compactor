@@ -3,7 +3,7 @@ id: output-and-dictionaries
 title: Output and Dictionaries
 sidebar_label: Output & Dictionaries
 description: Choose between plain-text output and compact binary, and between the default and url-safe dictionaries.
-keywords: [circuit, url-safe compression, base94, text output, binary output, dictionary]
+keywords: [compactor, url-safe compression, base94, text output, binary output, dictionary]
 ---
 
 # Output and Dictionaries
@@ -54,7 +54,7 @@ breaks, so a value never gets broken up by word wrap, and whitespace around it i
 The exact symbol lists are exported if you need them, for example to validate input:
 
 ```ts
-import { DICTIONARIES } from '@circuit/core';
+import { DICTIONARIES } from '@compactor/core';
 
 DICTIONARIES['url-safe'].symbols; // '0123456789ABC…xyz-._~'
 DICTIONARIES.default.size;        // 94

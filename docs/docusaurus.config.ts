@@ -3,8 +3,8 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import sidebars from './sidebars.ts';
 
-const REPO_URL = 'https://github.com/episclera/circuit';
-const SITE_URL = 'https://episclera.github.io/circuit/';
+const REPO_URL = 'https://github.com/episclera/compactor';
+const SITE_URL = 'https://episclera.github.io/compactor/';
 const TAGLINE = 'Compress your data and save space.';
 
 // --- Footer "Docs" column, derived from the left sidebar ---------------------------------
@@ -53,15 +53,15 @@ function footerDocsItems(): Array<{ label: string; to: string }> {
 }
 
 const config: Config = {
-  title: 'Circuit',
+  title: 'Compactor',
   tagline: TAGLINE,
   favicon: 'img/favicon.svg',
 
   // GitHub Pages deployment.
   url: 'https://episclera.github.io',
-  baseUrl: '/circuit/',
+  baseUrl: '/compactor/',
   organizationName: 'episclera',
-  projectName: 'circuit',
+  projectName: 'compactor',
   trailingSlash: false,
 
   onBrokenLinks: 'warn',
@@ -85,7 +85,7 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Circuit',
+        name: 'Compactor',
         url: SITE_URL,
         description: TAGLINE,
       }),
@@ -96,7 +96,7 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'Circuit',
+        name: 'Compactor',
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Node.js, browsers',
         description:
@@ -120,8 +120,8 @@ const config: Config = {
         },
         blog: {
           showReadingTime: true,
-          blogTitle: 'Circuit Blog',
-          blogDescription: 'News, design notes and deep dives from the Circuit team.',
+          blogTitle: 'Compactor Blog',
+          blogDescription: 'News, design notes and deep dives from the Compactor team.',
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -144,7 +144,7 @@ const config: Config = {
       {
         name: 'keywords',
         content:
-          'circuit, compression, compress, decompress, lossless, javascript compression, ' +
+          'compactor, compression, compress, decompress, lossless, javascript compression, ' +
           'typescript compression, string compression, url-safe compression, base94, lz77, ' +
           'range coder, zero dependencies, streaming compression, node.js, browser, cli',
       },
@@ -155,9 +155,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Circuit',
+      title: 'Compactor',
       logo: {
-        alt: 'Circuit',
+        alt: 'Compactor',
         src: 'img/logo.svg',
       },
       items: [
@@ -201,11 +201,11 @@ const config: Config = {
             { label: 'Team', to: '/docs/team' },
             { label: 'Brandbook', to: '/docs/brandbook' },
             // `pathname://` skips Docusaurus link checking: the anchor lives on a React page.
-            { label: 'License', href: 'pathname:///circuit/#license' },
+            { label: 'License', href: 'pathname:///compactor/#license' },
           ],
         },
       ],
-      copyright: `Free and open source. Commercial use permitted. No license fee, no obligations. (MIT)<br/>Created by <a href="/circuit/docs/team">Gheorghe Gherciu</a>. © ${new Date().getFullYear()} Circuit.`,
+      copyright: `Free and open source. Commercial use permitted. No license fee, no obligations. (MIT)<br/>Created by <a href="/compactor/docs/team">Gheorghe Gherciu</a>. © ${new Date().getFullYear()} Compactor.`,
     },
     prism: {
       theme: prismThemes.oneLight,

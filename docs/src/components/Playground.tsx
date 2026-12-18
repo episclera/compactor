@@ -4,10 +4,10 @@ import {
   compress,
   decompress,
   inspect,
-  isCircuitError,
+  isCompactorError,
   type CompressionLevel,
   type DictionaryName,
-} from '@circuit/core';
+} from '@compactor/core';
 import styles from './Playground.module.css';
 
 const SAMPLE = JSON.stringify(
@@ -29,7 +29,7 @@ function byteLength(text: string): number {
   return new TextEncoder().encode(text).length;
 }
 
-/** Live, in-browser demo of @circuit/core — the real library, running on this page. */
+/** Live, in-browser demo of @compactor/core — the real library, running on this page. */
 export default function Playground(): ReactNode {
   const [mode, setMode] = useState<Mode>('compress');
   const [input, setInput] = useState(SAMPLE);
@@ -47,7 +47,7 @@ export default function Playground(): ReactNode {
       return {
         output: '',
         info: undefined,
-        error: isCircuitError(error) ? error.message : String(error),
+        error: isCompactorError(error) ? error.message : String(error),
       };
     }
   }, [input, dictionary, level]);
@@ -62,7 +62,7 @@ export default function Playground(): ReactNode {
     } catch (error) {
       return {
         text: undefined,
-        error: isCircuitError(error) ? `${error.code}: ${error.message}` : String(error),
+        error: isCompactorError(error) ? `${error.code}: ${error.message}` : String(error),
       };
     }
   }, [value]);
@@ -101,11 +101,11 @@ export default function Playground(): ReactNode {
 
       {mode === 'compress' ? (
         <div className={styles.body}>
-          <label className={styles.label} htmlFor="cc-input">
+          <label className={styles.label} htmlFor="cp-input">
             Your text
           </label>
           <textarea
-            id="cc-input"
+            id="cp-input"
             className={styles.textarea}
             value={input}
             spellCheck={false}
@@ -173,11 +173,11 @@ export default function Playground(): ReactNode {
         </div>
       ) : (
         <div className={styles.body}>
-          <label className={styles.label} htmlFor="cc-value">
+          <label className={styles.label} htmlFor="cp-value">
             A compressed value
           </label>
           <textarea
-            id="cc-value"
+            id="cp-value"
             className={styles.textarea}
             value={value}
             spellCheck={false}

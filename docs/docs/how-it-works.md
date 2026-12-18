@@ -2,13 +2,13 @@
 id: how-it-works
 title: How It Works
 sidebar_label: How It Works
-description: A friendly tour of how Circuit compresses — finding repeats, coding them in fractions of a bit, and writing the result in keyboard symbols.
-keywords: [circuit, how compression works, lz77, range coding, arithmetic coding, base94, lossless]
+description: A friendly tour of how Compactor compresses — finding repeats, coding them in fractions of a bit, and writing the result in keyboard symbols.
+keywords: [compactor, how compression works, lz77, range coding, arithmetic coding, base94, lossless]
 ---
 
 # How It Works
 
-You don't need any of this to use Circuit, but it helps to know what to expect. A value goes through
+You don't need any of this to use Compactor, but it helps to know what to expect. A value goes through
 three steps.
 
 ```text
@@ -18,13 +18,13 @@ your data ──► 1. find repeats ──► 2. code them compactly ──► 3
 ## 1. Find repeats
 
 Most real data repeats itself: the same JSON keys, the same words, the same HTML tags, the same log
-prefix on every line. Circuit walks through the input and, at every position, looks back for the
+prefix on every line. Compactor walks through the input and, at every position, looks back for the
 longest earlier copy of what comes next. When it finds one, it doesn't store the bytes again. It
 stores a short instruction instead: *"copy 23 bytes from 1,400 bytes back"*. Anything new is stored
 as a plain byte (a *literal*).
 
 This family of techniques is called LZ77, after its inventors. It's the same core idea behind ZIP,
-gzip and PNG. Circuit adds a shortcut for structured data: when the next copy is at the **same
+gzip and PNG. Compactor adds a shortcut for structured data: when the next copy is at the **same
 distance** as the previous one (rows of a table, records of a fixed size), it says "same distance
 again" instead of repeating the number.
 
@@ -41,12 +41,12 @@ nearly free.
 The statistics are learned as the data is read, by the compressor and the decompressor in lockstep,
 so they never have to be stored in the value.
 
-This step is why Circuit beats gzip on typical text: gzip codes its choices with fixed tables per
+This step is why Compactor beats gzip on typical text: gzip codes its choices with fixed tables per
 block, while a range coder adapts continuously.
 
 ## 3. Write in symbols
 
-The result of step 2 is bytes. For text output, Circuit rewrites those bytes using its
+The result of step 2 is bytes. For text output, Compactor rewrites those bytes using its
 **dictionary**: 94 symbols for the default (letters, digits and punctuation), 66 for url-safe.
 
 It takes the bytes 9 at a time, treats them as one big number, and repeatedly **divides by the
@@ -54,7 +54,7 @@ dictionary size**. Every remainder is one symbol, and the quotient carries on to
 Decoding multiplies back. With 94 symbols, 9 bytes become exactly 11 symbols (99.9% efficient).
 
 :::note Why keep every remainder?
-The original Circuit whitepaper imagined compressing by dividing a big number by a constant and
+The original Compactor whitepaper imagined compressing by dividing a big number by a constant and
 multiplying back later. Division throws information away (1234 ÷ 13 isn't a whole number), so the
 remainders are exactly what makes the trip reversible. Keeping them all is what this step does. That
 makes it a lossless way to *write* bytes as symbols, not a way to make them smaller. The shrinking
@@ -80,7 +80,7 @@ can do is shrink the data people actually have, which is full of patterns.
 | Random data, encrypted data                   | Same size plus a few bytes (stored as-is)                   |
 | Very short strings (a few words)              | Slightly longer: the header outweighs any saving            |
 
-When compressing doesn't help, Circuit stores the data unchanged instead, so binary output is never
+When compressing doesn't help, Compactor stores the data unchanged instead, so binary output is never
 more than a few bytes bigger than the input. Text output additionally costs about 22% for writing
 bytes as symbols: the price of using only keyboard symbols.
 
@@ -88,14 +88,14 @@ bytes as symbols: the price of using only keyboard symbols.
 
 Binary output at the default level (6), compared with `gzip -9` and `brotli` (default quality):
 
-| File                         | Original     | gzip -9      | Circuit      | brotli       |
+| File                         | Original     | gzip -9      | Compactor      | brotli       |
 | ---------------------------- | ------------ | ------------ | ------------ | ------------ |
 | English word list            | 2,493,885    | 758,821      | **752,557**  | 649,943      |
 | `typescript.js`              | 9,112,572    | 1,635,795    | **1,404,669** | 1,150,586   |
 | `lib.dom.d.ts`               | 1,874,901    | 264,464      | **224,394**  | 193,201      |
 | a PNG image                  | 94,456       | 93,665       | 93,748       | 93,307       |
 
-Circuit sits between gzip and brotli. It's smaller than `gzip -9` on text, while brotli (which ships
-a large built-in dictionary of common web text) is smaller still. Circuit's advantages are
+Compactor sits between gzip and brotli. It's smaller than `gzip -9` on text, while brotli (which ships
+a large built-in dictionary of common web text) is smaller still. Compactor's advantages are
 elsewhere: zero dependencies, identical behaviour everywhere JavaScript runs, plain-text output
 output, and self-describing values.

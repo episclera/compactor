@@ -2,13 +2,13 @@
 id: api-reference
 title: API Reference
 sidebar_label: API Reference
-description: Every function, option, type and constant exported by @circuit/core.
-keywords: [circuit api, compress, decompress, inspect, createCompressStream, createDecompressStream, CircuitError]
+description: Every function, option, type and constant exported by @compactor/core.
+keywords: [compactor api, compress, decompress, inspect, createCompressStream, createDecompressStream, CompactorError]
 ---
 
 # API Reference
 
-Everything `@circuit/core` exports. All of it works the same in Node.js and in the browser.
+Everything `@compactor/core` exports. All of it works the same in Node.js and in the browser.
 
 ```ts
 import {
@@ -21,11 +21,11 @@ import {
   MIN_LEVEL,
   DEFAULT_LEVEL,
   MAX_LEVEL,
-  CircuitError,
-  isCircuitError,
-} from '@circuit/core';
+  CompactorError,
+  isCompactorError,
+} from '@compactor/core';
 
-import circuit from '@circuit/core'; // { compress, decompress, inspect }
+import compactor from '@compactor/core'; // { compress, decompress, inspect }
 ```
 
 ## compress(input, options?) {#compress}
@@ -73,7 +73,7 @@ decompress<T>(compressed: Compressed<T> | CompressedBytes<T>, options?: Decompre
 | ---------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------ |
 | `maxOutputBytes` | `number` | no limit | Refuse values that would restore to more than this many bytes. [Guide](./guides/untrusted-input.md)    |
 
-Throws a [`CircuitError`](#circuiterror) when the value isn't a Circuit value, is damaged, is too
+Throws a [`CompactorError`](#compactorerror) when the value isn't a Compactor value, is damaged, is too
 large, or was made by a newer version.
 
 ## inspect(compressed) {#inspect}
@@ -86,7 +86,7 @@ inspect(compressed: Compressed | CompressedBytes): CompressedInfo
 ```
 
 ```ts
-inspect(compress('Hello, Circuit! Hello, Circuit! Hello, Circuit!'));
+inspect(compress('Hello, Compactor! Hello, Compactor! Hello, Compactor!'));
 // {
 //   format: 1,
 //   method: 'lz',
@@ -136,7 +136,7 @@ See [Large files and streams](./guides/large-files-and-streams.md).
 createDecompressStream(options?: DecompressOptions): TransformStream<Uint8Array, Uint8Array>
 ```
 
-Restores any binary Circuit value. Streamed values come out block by block; single binary values
+Restores any binary Compactor value. Streamed values come out block by block; single binary values
 are collected and restored at the end. Always emits `Uint8Array`s. Takes `maxOutputBytes` like
 [`decompress`](#decompress).
 
@@ -163,17 +163,17 @@ interface Dictionary {
 | `DEFAULT_LEVEL` | `6`   | Level used when none is set |
 | `MAX_LEVEL`     | `9`   | Smallest compression level  |
 
-## CircuitError {#circuiterror}
+## CompactorError {#compactorerror}
 
-The only error Circuit throws.
+The only error Compactor throws.
 
 ```ts
-class CircuitError extends Error {
-  name: 'CircuitError';
-  code: CircuitErrorCode;
+class CompactorError extends Error {
+  name: 'CompactorError';
+  code: CompactorErrorCode;
 }
 
-type CircuitErrorCode =
+type CompactorErrorCode =
   | 'INVALID_INPUT'
   | 'INVALID_OPTION'
   | 'NOT_COMPRESSED'
@@ -186,13 +186,13 @@ type CircuitErrorCode =
 
 What each code means and what to do: [Handling errors](./guides/errors.md#error-codes).
 
-## isCircuitError(error, code?) {#iscircuiterror}
+## isCompactorError(error, code?) {#iscompactorerror}
 
 ```ts
-isCircuitError(error: unknown, code?: CircuitErrorCode): error is CircuitError
+isCompactorError(error: unknown, code?: CompactorErrorCode): error is CompactorError
 ```
 
-True when `error` is a Circuit error (with the given code, if one is passed). Safer than
+True when `error` is a Compactor error (with the given code, if one is passed). Safer than
 `instanceof` when a bundle contains two copies of the package.
 
 ## Types {#types}
@@ -209,4 +209,4 @@ True when `error` is a Circuit error (with the given code, if one is passed). Sa
 | `CompressionLevel`       | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9`                                                   |
 | `CompressedInfo`         | What [`inspect`](#inspect) returns                                                             |
 | `Dictionary`, `DictionaryName` | See [DICTIONARIES](#dictionaries)                                                        |
-| `CircuitErrorCode`       | See [CircuitError](#circuiterror)                                                              |
+| `CompactorErrorCode`       | See [CompactorError](#compactorerror)                                                              |

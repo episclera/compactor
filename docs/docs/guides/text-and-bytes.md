@@ -2,13 +2,13 @@
 id: text-and-bytes
 title: Text and Bytes
 sidebar_label: Text and Bytes
-description: Compress strings, Uint8Arrays, Buffers, JSON and files with Circuit and get the same type back.
-keywords: [circuit, compress string, compress uint8array, compress json, buffer, typescript types]
+description: Compress strings, Uint8Arrays, Buffers, JSON and files with Compactor and get the same type back.
+keywords: [compactor, compress string, compress uint8array, compress json, buffer, typescript types]
 ---
 
 # Text and Bytes
 
-Circuit compresses two kinds of input, and always gives you back the kind you put in.
+Compactor compresses two kinds of input, and always gives you back the kind you put in.
 
 | You pass                         | `decompress` returns |
 | -------------------------------- | -------------------- |
@@ -27,13 +27,13 @@ decompress(value); // 'Ünïcödé — 日本語 — 🎉'
 
 :::caution Broken strings are refused
 A JavaScript string can contain a *lone surrogate* — half of an emoji, usually from cutting a string
-in the wrong place. It has no valid UTF-8 form, so Circuit refuses it (`INVALID_INPUT`) instead of
+in the wrong place. It has no valid UTF-8 form, so Compactor refuses it (`INVALID_INPUT`) instead of
 quietly replacing it with `�`. Fix the string, or compress its bytes instead.
 :::
 
 ## Objects and JSON
 
-Circuit compresses text, not objects. Serialize first:
+Compactor compresses text, not objects. Serialize first:
 
 ```ts
 const value = compress(JSON.stringify(settings));
@@ -51,9 +51,9 @@ Use bytes for anything that isn't text (images, PDFs, archives) or when you alre
 import { readFile, writeFile } from 'node:fs/promises';
 
 const packed = compress(await readFile('report.pdf'), { output: 'bytes' });
-await writeFile('report.pdf.circuit', packed);
+await writeFile('report.pdf.compactor', packed);
 
-const restored = decompress(await readFile('report.pdf.circuit')); // Uint8Array
+const restored = decompress(await readFile('report.pdf.compactor')); // Uint8Array
 ```
 
 For big files, read [Large files and streams](./large-files-and-streams.md) instead: it never

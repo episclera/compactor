@@ -54,7 +54,7 @@ const FEATURES: { icon: string; title: string; body: ReactNode; to: string; cta:
   },
 ];
 
-const QUICK_START = `import { compress, decompress } from '@circuit/core';
+const QUICK_START = `import { compress, decompress } from '@compactor/core';
 
 // Compress any string (or Uint8Array) into plain keyboard symbols.
 const value = compress(JSON.stringify(report)); // 'C9Gf…'
@@ -62,28 +62,28 @@ const value = compress(JSON.stringify(report)); // 'C9Gf…'
 // Restore it: the value says how it was made.
 const restored = JSON.parse(decompress(value));`;
 
-const CLI = `# npm install -g @circuit/cli
+const CLI = `# npm install -g @compactor/cli
 
-$ circuit compress words.txt
-words.txt → words.txt.circuit  2.4 MB → 735 KB (30.2%)  431 ms
+$ compactor compress words.txt
+words.txt → words.txt.compactor  2.4 MB → 735 KB (30.2%)  431 ms
 
-$ circuit decompress words.txt.circuit -o restored.txt
+$ compactor decompress words.txt.compactor -o restored.txt
 
-$ circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+$ compactor compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 C8}nT)rh144B9lL(E@8U^0jp;x]#`;
 
 export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const description =
-    'Circuit is a zero-dependency lossless compression library and CLI for JavaScript and ' +
+    'Compactor is a zero-dependency lossless compression library and CLI for JavaScript and ' +
     'TypeScript: compress text and files to save space, as compact binary or plain text, with ' +
     'streaming for large files.';
   return (
     <Layout title="Lossless compression for JavaScript" description={description}>
       <header className={styles.hero}>
         <div className={styles.heroBrand}>
-          <img className={styles.heroLogo} src={useBaseUrl('/img/logo.svg')} alt="Circuit logo" />
-          <h1 className={styles.heroTitle}>Circuit</h1>
+          <img className={styles.heroLogo} src={useBaseUrl('/img/logo.svg')} alt="Compactor logo" />
+          <h1 className={styles.heroTitle}>Compactor</h1>
         </div>
         <p className={styles.heroTagline}>{siteConfig.tagline}</p>
         <div className={styles.ctas}>
@@ -92,7 +92,7 @@ export default function Home(): ReactNode {
           </Link>
           <Link
             className={clsx(styles.cta, styles.ctaSecondary)}
-            to="https://github.com/episclera/circuit"
+            to="https://github.com/episclera/compactor"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -136,7 +136,7 @@ export default function Home(): ReactNode {
             From your code or from the terminal. Both read and write the same values.
           </p>
           <div className={styles.code}>
-            <Tabs groupId="circuit-usage">
+            <Tabs groupId="compactor-usage">
               <TabItem value="code" label="Code" default>
                 <CodeBlock language="ts">{QUICK_START}</CodeBlock>
               </TabItem>
@@ -154,17 +154,17 @@ export default function Home(): ReactNode {
         <section id="license" className={styles.section}>
           <h2 className={styles.sectionTitle}>License</h2>
           <p className={styles.sectionLead}>
-            Circuit is <strong>absolutely free</strong> — open source under the MIT license.
+            Compactor is <strong>absolutely free</strong> — open source under the MIT license.
             Commercial use permitted, no license fee, no obligations. Use it in anything, forever.
           </p>
         </section>
 
         <section id="team" className={styles.section}>
           <h2 className={styles.sectionTitle}>Team</h2>
-          <p className={styles.sectionLead}>The people who build Circuit.</p>
+          <p className={styles.sectionLead}>The people who build Compactor.</p>
           <TeamGrid />
           <p className={styles.sectionLead}>
-            Want to join them? Circuit is open source and welcomes contributors — see the{' '}
+            Want to join them? Compactor is open source and welcomes contributors — see the{' '}
             <Link to="/docs/contributing">Contributing</Link> guide.
           </p>
         </section>

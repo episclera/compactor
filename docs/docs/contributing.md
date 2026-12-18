@@ -2,29 +2,29 @@
 id: contributing
 title: Contributing
 sidebar_label: Contributing
-description: How to work on Circuit — repository layout, building, testing, trying the CLI locally and commit conventions.
-keywords: [circuit, contributing, open source, development]
+description: How to work on Compactor — repository layout, building, testing, trying the CLI locally and commit conventions.
+keywords: [compactor, contributing, open source, development]
 ---
 
 # Contributing
 
-Circuit is open source and contributions are welcome: bug reports, docs fixes, new tests,
+Compactor is open source and contributions are welcome: bug reports, docs fixes, new tests,
 performance work. Start a discussion in an
-[issue](https://github.com/episclera/circuit/issues) before a large change.
+[issue](https://github.com/episclera/compactor/issues) before a large change.
 
 ## Repository layout
 
 ```text
 packages/
-  core/            @circuit/core — the library (compression engine, format, streams)
-  cli/             @circuit/cli — the `circuit` command, built on core
+  core/            @compactor/core — the library (compression engine, format, streams)
+  cli/             @compactor/cli — the `compactor` command, built on core
   eslint-config/   shared lint rules (private)
 examples/          runnable usage examples (private)
 docs/              this website (Docusaurus)
 scripts/           setup, local CLI runner, release scripts
 ```
 
-`@circuit/core` has **no runtime dependencies**. Please keep it that way; write the code rather
+`@compactor/core` has **no runtime dependencies**. Please keep it that way; write the code rather
 than adding a package.
 
 ## Setup
@@ -32,8 +32,8 @@ than adding a package.
 You need Node.js 24 (see `.nvmrc`).
 
 ```bash
-git clone https://github.com/episclera/circuit.git
-cd circuit
+git clone https://github.com/episclera/compactor.git
+cd compactor
 npm run setup     # selects the Node version (nvm) and installs everything
 ```
 
@@ -48,11 +48,11 @@ npm run test:cli  # just the CLI
 npm run format    # Prettier
 ```
 
-Try your working copy of the CLI without installing it. Everything after `--` goes to `circuit`:
+Try your working copy of the CLI without installing it. Everything after `--` goes to `compactor`:
 
 ```bash
 npm run cli -- compress README.md
-npm run cli -- inspect README.md.circuit
+npm run cli -- inspect README.md.compactor
 npm run cli -- compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 ```
 
@@ -74,7 +74,7 @@ npm run example:errors
 Preview the docs:
 
 ```bash
-npm run start -w @circuit/docs
+npm run start -w @compactor/docs
 ```
 
 ## Rules of thumb
@@ -83,7 +83,7 @@ npm run start -w @circuit/docs
   or the LZ bit stream changes what existing values mean. Such a change needs a new format version
   that still reads the old one. The golden-value tests exist to catch accidental changes.
 - **Errors are for people.** A new error says what happened and what to do, and uses an existing
-  `CircuitErrorCode` where one fits.
+  `CompactorErrorCode` where one fits.
 - **Docs travel with the change.** A new option or command updates these docs in the same pull
   request.
 

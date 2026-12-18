@@ -1,97 +1,97 @@
 /*
- * Circuit design tokens — a copy of PortQueue's theme (packages/theme/src/theme.css in
+ * Compactor design tokens — a copy of PortQueue's theme (packages/theme/src/theme.css in
  * github.com/episclera/portqueue, which is private and never published), with the `--pq-` prefix
- * renamed to `--cc-`. Keep the values in sync with PortQueue so both sites look the same.
+ * renamed to `--cp-`. Keep the values in sync with PortQueue so both sites look the same.
  *
  * Light is the default; dark applies under `data-theme="dark"`, the attribute Docusaurus sets.
  */
 :root,
 [data-theme='light'] {
-  --cc-color-brand: #a9d8b8;
-  --cc-color-brand-hover: #6fa184;
-  --cc-color-accent: #8fb8d8;
-  --cc-color-success: #a9d8b8;
-  --cc-color-danger: #d98a8a;
-  --cc-color-danger-hover: #b5645f;
-  --cc-color-warning: #e0ae72;
-  --cc-color-warning-hover: #c68a4e;
-  --cc-color-info: #8fb8d8;
-  --cc-color-bg: #f2f3f1;
-  --cc-color-surface: #ffffff;
-  --cc-color-surface-alt: #dde3de;
-  --cc-color-text: #1b1f1d;
-  --cc-color-text-muted: rgba(27, 31, 29, 0.68);
-  --cc-color-text-faint: rgba(27, 31, 29, 0.5);
-  --cc-color-border: #dde3de;
-  --cc-color-border-strong: #c9d1cb;
-  --cc-color-on-brand: #1b1f1d;
-  --cc-color-brand-solid: #a9d8b8;
-  --cc-color-brand-solid-hover: #6fa184;
-  --cc-color-link: #6fa184;
-  --cc-color-info-text: #4f86ad;
-  --cc-color-warning-text: #b47a3c;
-  --cc-color-danger-text: #a85450;
-  --cc-color-overlay: rgba(9, 12, 18, 0.45);
-  --cc-color-status-pending: #8a908c;
-  --cc-color-status-active: #5b87a8;
-  --cc-color-status-completed: #6fa184;
-  --cc-color-status-failed: #b5645f;
-  --cc-color-status-retry: #c68a4e;
-  --cc-color-status-cancelled: #9aa09c;
-  --cc-color-status-expired: #9aa09c;
-  --cc-color-status-stalled: #9a7aa0;
-  --cc-radius-sm: 6px;
-  --cc-radius-md: 10px;
-  --cc-radius-lg: 16px;
-  --cc-radius-pill: 999px;
-  --cc-space-1: 4px;
-  --cc-space-2: 8px;
-  --cc-space-3: 12px;
-  --cc-space-4: 16px;
-  --cc-space-5: 20px;
-  --cc-space-6: 24px;
-  --cc-space-8: 32px;
-  --cc-space-10: 40px;
-  --cc-space-12: 48px;
-  --cc-font-size-sm: 12px;
-  --cc-font-size-md: 14px;
-  --cc-font-size-lg: 16px;
-  --cc-font-size-xl: 20px;
-  --cc-font-size-xxl: 24px;
-  --cc-font-size-display: 32px;
-  --cc-font-body:
+  --cp-color-brand: #a9d8b8;
+  --cp-color-brand-hover: #6fa184;
+  --cp-color-accent: #8fb8d8;
+  --cp-color-success: #a9d8b8;
+  --cp-color-danger: #d98a8a;
+  --cp-color-danger-hover: #b5645f;
+  --cp-color-warning: #e0ae72;
+  --cp-color-warning-hover: #c68a4e;
+  --cp-color-info: #8fb8d8;
+  --cp-color-bg: #f2f3f1;
+  --cp-color-surface: #ffffff;
+  --cp-color-surface-alt: #dde3de;
+  --cp-color-text: #1b1f1d;
+  --cp-color-text-muted: rgba(27, 31, 29, 0.68);
+  --cp-color-text-faint: rgba(27, 31, 29, 0.5);
+  --cp-color-border: #dde3de;
+  --cp-color-border-strong: #c9d1cb;
+  --cp-color-on-brand: #1b1f1d;
+  --cp-color-brand-solid: #a9d8b8;
+  --cp-color-brand-solid-hover: #6fa184;
+  --cp-color-link: #6fa184;
+  --cp-color-info-text: #4f86ad;
+  --cp-color-warning-text: #b47a3c;
+  --cp-color-danger-text: #a85450;
+  --cp-color-overlay: rgba(9, 12, 18, 0.45);
+  --cp-color-status-pending: #8a908c;
+  --cp-color-status-active: #5b87a8;
+  --cp-color-status-completed: #6fa184;
+  --cp-color-status-failed: #b5645f;
+  --cp-color-status-retry: #c68a4e;
+  --cp-color-status-cancelled: #9aa09c;
+  --cp-color-status-expired: #9aa09c;
+  --cp-color-status-stalled: #9a7aa0;
+  --cp-radius-sm: 6px;
+  --cp-radius-md: 10px;
+  --cp-radius-lg: 16px;
+  --cp-radius-pill: 999px;
+  --cp-space-1: 4px;
+  --cp-space-2: 8px;
+  --cp-space-3: 12px;
+  --cp-space-4: 16px;
+  --cp-space-5: 20px;
+  --cp-space-6: 24px;
+  --cp-space-8: 32px;
+  --cp-space-10: 40px;
+  --cp-space-12: 48px;
+  --cp-font-size-sm: 12px;
+  --cp-font-size-md: 14px;
+  --cp-font-size-lg: 16px;
+  --cp-font-size-xl: 20px;
+  --cp-font-size-xxl: 24px;
+  --cp-font-size-display: 32px;
+  --cp-font-body:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Inter',
     system-ui, sans-serif;
-  --cc-font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-  --cc-font-mono:
+  --cp-font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --cp-font-mono:
     'JetBrains Mono', 'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
-  --cc-line-height: 1.6;
-  --cc-shadow-sm: 0 1px 2px rgba(27, 31, 29, 0.05), 0 1px 3px rgba(27, 31, 29, 0.08);
-  --cc-shadow-md: 0 4px 12px rgba(27, 31, 29, 0.07), 0 2px 6px rgba(27, 31, 29, 0.05);
-  --cc-shadow-lg: 0 12px 32px rgba(27, 31, 29, 0.1), 0 6px 16px rgba(27, 31, 29, 0.07);
-  --cc-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --cc-motion-fast: 120ms;
-  --cc-motion-base: 200ms;
-  --cc-motion-slow: 320ms;
+  --cp-line-height: 1.6;
+  --cp-shadow-sm: 0 1px 2px rgba(27, 31, 29, 0.05), 0 1px 3px rgba(27, 31, 29, 0.08);
+  --cp-shadow-md: 0 4px 12px rgba(27, 31, 29, 0.07), 0 2px 6px rgba(27, 31, 29, 0.05);
+  --cp-shadow-lg: 0 12px 32px rgba(27, 31, 29, 0.1), 0 6px 16px rgba(27, 31, 29, 0.07);
+  --cp-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --cp-motion-fast: 120ms;
+  --cp-motion-base: 200ms;
+  --cp-motion-slow: 320ms;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --cc-color-bg: #171a19;
-  --cc-color-surface: #1f2422;
-  --cc-color-surface-alt: #272d2a;
-  --cc-color-text: #edefec;
-  --cc-color-text-muted: rgba(237, 239, 236, 0.68);
-  --cc-color-text-faint: rgba(237, 239, 236, 0.5);
-  --cc-color-border: #2c332f;
-  --cc-color-border-strong: #3a423d;
-  --cc-color-on-brand: #1b1f1d;
-  --cc-color-brand-solid: #6fa184;
-  --cc-color-brand-solid-hover: #a9d8b8;
-  --cc-color-link: #a9d8b8;
-  --cc-color-info-text: #8fb8d8;
-  --cc-color-warning-text: #c68a4e;
-  --cc-color-danger-text: #c98a86;
-  --cc-color-overlay: rgba(0, 0, 0, 0.55);
+  --cp-color-bg: #171a19;
+  --cp-color-surface: #1f2422;
+  --cp-color-surface-alt: #272d2a;
+  --cp-color-text: #edefec;
+  --cp-color-text-muted: rgba(237, 239, 236, 0.68);
+  --cp-color-text-faint: rgba(237, 239, 236, 0.5);
+  --cp-color-border: #2c332f;
+  --cp-color-border-strong: #3a423d;
+  --cp-color-on-brand: #1b1f1d;
+  --cp-color-brand-solid: #6fa184;
+  --cp-color-brand-solid-hover: #a9d8b8;
+  --cp-color-link: #a9d8b8;
+  --cp-color-info-text: #8fb8d8;
+  --cp-color-warning-text: #c68a4e;
+  --cp-color-danger-text: #c98a86;
+  --cp-color-overlay: rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }

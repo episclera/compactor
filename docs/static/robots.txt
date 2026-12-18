@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://episclera.github.io/circuit/sitemap.xml
+Sitemap: https://episclera.github.io/compactor/sitemap.xml

@@ -1,5 +1,5 @@
 /**
- * Circuit docs theme — the same stylesheet as the PortQueue docs, mapping Docusaurus's Infima
+ * Compactor docs theme — the same stylesheet as the PortQueue docs, mapping Docusaurus's Infima
  * variables onto the design tokens in `theme.css` (loaded before this file by `customCss` in
  * docusaurus.config.ts). No colour is written here: change a colour in `theme.css`.
  *
@@ -7,58 +7,58 @@
  * rather than hand-picked, so they cannot drift from it.
  */
 
-/* Aliases for names Circuit's components use, mapped onto the shared tokens. */
+/* Aliases for names Compactor's components use, mapped onto the shared tokens. */
 :root {
-  --cc-color-brand-strong: var(--cc-color-link);
+  --cp-color-brand-strong: var(--cp-color-link);
 }
 
 :root {
   /* Interactive/text green: the darker tone on light surfaces, the lighter one on dark. */
-  --ifm-color-primary: var(--cc-color-link);
-  --ifm-color-primary-dark: color-mix(in srgb, var(--cc-color-link) 90%, black);
-  --ifm-color-primary-darker: color-mix(in srgb, var(--cc-color-link) 82%, black);
-  --ifm-color-primary-darkest: color-mix(in srgb, var(--cc-color-link) 68%, black);
-  --ifm-color-primary-light: color-mix(in srgb, var(--cc-color-link) 80%, white);
-  --ifm-color-primary-lighter: color-mix(in srgb, var(--cc-color-link) 68%, white);
-  --ifm-color-primary-lightest: color-mix(in srgb, var(--cc-color-link) 45%, white);
+  --ifm-color-primary: var(--cp-color-link);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--cp-color-link) 90%, black);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--cp-color-link) 82%, black);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--cp-color-link) 68%, black);
+  --ifm-color-primary-light: color-mix(in srgb, var(--cp-color-link) 80%, white);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--cp-color-link) 68%, white);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--cp-color-link) 45%, white);
   /* Dark text on the muted green/semantic fills (never white) — WCAG AA. */
-  --ifm-button-color: var(--cc-color-on-brand);
+  --ifm-button-color: var(--cp-color-on-brand);
 
   /* Muted semantic colours (admonitions, badges). */
-  --ifm-color-success: var(--cc-color-brand-hover);
-  --ifm-color-warning: var(--cc-color-warning-hover);
-  --ifm-color-danger: var(--cc-color-danger-hover);
-  --ifm-color-info: var(--cc-color-info);
+  --ifm-color-success: var(--cp-color-brand-hover);
+  --ifm-color-warning: var(--cp-color-warning-hover);
+  --ifm-color-danger: var(--cp-color-danger-hover);
+  --ifm-color-info: var(--cp-color-info);
 
   /* Neutral fields. */
-  --ifm-background-color: var(--cc-color-bg);
-  --ifm-background-surface-color: var(--cc-color-surface);
-  --ifm-font-color-base: var(--cc-color-text);
-  --ifm-code-background: var(--cc-color-surface-alt);
-  --ifm-color-emphasis-300: var(--cc-color-border);
+  --ifm-background-color: var(--cp-color-bg);
+  --ifm-background-surface-color: var(--cp-color-surface);
+  --ifm-font-color-base: var(--cp-color-text);
+  --ifm-code-background: var(--cp-color-surface-alt);
+  --ifm-color-emphasis-300: var(--cp-color-border);
 
   /* Rounded surfaces + soft depth over hard borders. */
-  --ifm-global-radius: var(--cc-radius-md);
-  --ifm-card-border-radius: var(--cc-radius-lg);
-  --ifm-button-border-radius: var(--cc-radius-md);
-  --ifm-code-border-radius: var(--cc-radius-sm);
-  --ifm-global-shadow-lw: var(--cc-shadow-sm);
-  --ifm-global-shadow-md: var(--cc-shadow-md);
-  --ifm-global-shadow-tl: var(--cc-shadow-lg);
+  --ifm-global-radius: var(--cp-radius-md);
+  --ifm-card-border-radius: var(--cp-radius-lg);
+  --ifm-button-border-radius: var(--cp-radius-md);
+  --ifm-code-border-radius: var(--cp-radius-sm);
+  --ifm-global-shadow-lw: var(--cp-shadow-sm);
+  --ifm-global-shadow-md: var(--cp-shadow-md);
+  --ifm-global-shadow-tl: var(--cp-shadow-lg);
 
   /* Typography — the same stacks the dashboard uses. */
-  --ifm-font-family-base: var(--cc-font-body);
-  --ifm-font-family-monospace: var(--cc-font-mono);
+  --ifm-font-family-base: var(--cp-font-body);
+  --ifm-font-family-monospace: var(--cp-font-mono);
   --ifm-line-height-base: 1.7;
   --ifm-heading-font-weight: 700;
   --ifm-spacing-horizontal: 1.25rem;
   --ifm-navbar-height: 4rem;
 
   --ifm-code-font-size: 92%;
-  --docusaurus-highlighted-code-line-bg: color-mix(in srgb, var(--cc-color-link) 15%, transparent);
+  --docusaurus-highlighted-code-line-bg: color-mix(in srgb, var(--cp-color-link) 15%, transparent);
 
-  --ifm-transition-fast: var(--cc-motion-fast);
-  --ifm-transition-slow: var(--cc-motion-slow);
+  --ifm-transition-fast: var(--cp-motion-fast);
+  --ifm-transition-slow: var(--cp-motion-slow);
 }
 
 /* Sticky navbar with a soft shadow — kept fully opaque so content never shows through it. */
@@ -98,8 +98,8 @@
 .navbar__search-input,
 .DocSearch-Button {
   border: none;
-  border-radius: var(--cc-radius-pill);
-  background-color: var(--cc-color-bg);
+  border-radius: var(--cp-radius-pill);
+  background-color: var(--cp-color-bg);
   box-shadow: var(--ifm-global-shadow-lw);
 }
 
@@ -125,7 +125,7 @@
 /* Code blocks: rounded, soft shadow. */
 .theme-code-block,
 pre[class*='language-'] {
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--cp-radius-md);
   box-shadow: var(--ifm-global-shadow-md);
 }
 
@@ -141,7 +141,7 @@ pre[class*='language-'] {
   background-color: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-300);
   border-left: 0;
-  border-radius: var(--cc-radius-md);
+  border-radius: var(--cp-radius-md);
   box-shadow: var(--ifm-global-shadow-lw);
   color: var(--ifm-color-content);
 }
@@ -152,20 +152,20 @@ pre[class*='language-'] {
 }
 .theme-admonition-info > div:first-child,
 .theme-admonition-tip > div:first-child {
-  color: var(--cc-color-info-text);
+  color: var(--cp-color-info-text);
 }
 .theme-admonition-warning > div:first-child,
 .theme-admonition-caution > div:first-child {
-  color: var(--cc-color-warning-text);
+  color: var(--cp-color-warning-text);
 }
 .theme-admonition-danger > div:first-child {
-  color: var(--cc-color-danger-text);
+  color: var(--cp-color-danger-text);
 }
 
 /* Light footer on the surface colour, separated from the page by a hairline. */
 .footer--light {
-  background-color: var(--cc-color-surface);
-  border-top: 1px solid var(--cc-color-border);
+  background-color: var(--cp-color-surface);
+  border-top: 1px solid var(--cp-color-border);
 }
 
 /* Sidebar polish. */
@@ -233,20 +233,20 @@ article a:not(.card):not(.button):not(.pagination-nav__link),
 /*
  * Tabbed snippets are one card: the tab strip(s) form the card's header and the selected code block
  * is its body, flush underneath. Applies to every <Tabs> block (DriverTabs, TxTabs, inline MDX tabs)
- * and to <InstallTabs>/<DriverSnippet>, whose selector rows sit in `.cc-tabs-header`.
+ * and to <InstallTabs>/<DriverSnippet>, whose selector rows sit in `.cp-tabs-header`.
  */
 .tabs-container {
   margin-bottom: var(--ifm-leading);
-  border: 1px solid var(--cc-color-border);
-  border-radius: var(--cc-radius-md);
+  border: 1px solid var(--cp-color-border);
+  border-radius: var(--cp-radius-md);
   box-shadow: var(--ifm-global-shadow-md);
   overflow: hidden;
 }
 .tabs-container > .tabs,
-.tabs-container > .cc-tabs-header {
-  padding: 0 var(--cc-space-2);
-  background: var(--cc-color-surface);
-  border-bottom: 1px solid var(--cc-color-border);
+.tabs-container > .cp-tabs-header {
+  padding: 0 var(--cp-space-2);
+  background: var(--cp-color-surface);
+  border-bottom: 1px solid var(--cp-color-border);
 }
 .tabs-container > .margin-top--md {
   margin-top: 0 !important;
@@ -264,5 +264,5 @@ article a:not(.card):not(.button):not(.pagination-nav__link),
   width: 100%;
 }
 .markdown table thead tr {
-  background: var(--cc-color-surface-alt);
+  background: var(--cp-color-surface-alt);
 }

@@ -1,14 +1,14 @@
 ---
 slug: streaming-large-files
-title: Streaming Large Files with Circuit
+title: Streaming Large Files with Compactor
 authors: [gheorghe]
 tags: [guide]
-description: Compress and decompress files of any size with flat memory using Circuit's Web Streams API in Node.js and the browser.
-keywords: [circuit, streaming, large files, web streams, node.js, browser, compression]
+description: Compress and decompress files of any size with flat memory using Compactor's Web Streams API in Node.js and the browser.
+keywords: [compactor, streaming, large files, web streams, node.js, browser, compression]
 ---
 
 `compress()` is perfect for values that fit comfortably in memory. But what about a 6 GB database
-dump, or a log file that's still growing? That's what Circuit's streams are for. They compress data
+dump, or a log file that's still growing? That's what Compactor's streams are for. They compress data
 as it flows, in 8 MB blocks, so memory stays flat no matter how big the input gets.
 
 <!-- truncate -->
@@ -16,7 +16,7 @@ as it flows, in 8 MB blocks, so memory stays flat no matter how big the input ge
 ## The whole API
 
 ```ts
-import { createCompressStream, createDecompressStream } from '@circuit/core';
+import { createCompressStream, createDecompressStream } from '@compactor/core';
 ```
 
 Both return a standard `TransformStream`, the same building block the browser's
@@ -27,11 +27,11 @@ Both return a standard `TransformStream`, the same building block the browser's
 ```ts
 import { createReadStream, createWriteStream } from 'node:fs';
 import { Readable, Writable } from 'node:stream';
-import { createCompressStream } from '@circuit/core';
+import { createCompressStream } from '@compactor/core';
 
 await Readable.toWeb(createReadStream('dump.sql'))
   .pipeThrough(createCompressStream({ level: 6 }))
-  .pipeTo(Writable.toWeb(createWriteStream('dump.sql.circuit')));
+  .pipeTo(Writable.toWeb(createWriteStream('dump.sql.compactor')));
 ```
 
 Swap in `createDecompressStream()` to go back. `Readable.toWeb` and `Writable.toWeb` are built
@@ -54,7 +54,7 @@ block is independent and carries its own checksum. Three things follow from that
 - **Memory is bounded** by the block size, not the file size.
 - **Damage is caught early.** A corrupted block fails right where it is, and a truncated stream
   (a dropped connection, a partial download) fails at the end instead of silently giving you less data.
-- **The output is a normal Circuit value.** `decompress()` reads it, `inspect()` describes it
+- **The output is a normal Compactor value.** `decompress()` reads it, `inspect()` describes it
   (`method: 'stream'`), and the decompress stream reads values made by `compress()` too.
 
 Independent blocks cost a little compression compared to one giant block, because repeats can't
@@ -65,8 +65,8 @@ reach across a block boundary. With 8 MB blocks the difference is small.
 The CLI uses streams automatically for files and pipes:
 
 ```bash
-pg_dump mydb | circuit compress > mydb.sql.circuit
-circuit decompress mydb.sql.circuit -o - | psql mydb
+pg_dump mydb | compactor compress > mydb.sql.compactor
+compactor decompress mydb.sql.compactor -o - | psql mydb
 ```
 
 Full details are in the [streams guide](/docs/guides/large-files-and-streams).

@@ -2,9 +2,9 @@
 id: getting-started
 title: Getting Started
 sidebar_label: Getting Started
-description: Install Circuit, compress your first value and restore it — in under a minute.
+description: Install Compactor, compress your first value and restore it — in under a minute.
 keywords:
-  [circuit, compression, getting started, install, compress, decompress, javascript, typescript]
+  [compactor, compression, getting started, install, compress, decompress, javascript, typescript]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started
 
-Circuit compresses text and files losslessly. By default the result is a short string made only of
+Compactor compresses text and files losslessly. By default the result is a short string made only of
 letters, digits and keyboard symbols, so you can put it anywhere text goes. Restoring it gives you back
 exactly what you put in, byte for byte.
 
@@ -22,35 +22,35 @@ exactly what you put in, byte for byte.
   <TabItem value="npm" label="npm" default>
 
 ```bash
-npm install @circuit/core
+npm install @compactor/core
 ```
 
   </TabItem>
   <TabItem value="pnpm" label="pnpm">
 
 ```bash
-pnpm add @circuit/core
+pnpm add @compactor/core
 ```
 
   </TabItem>
   <TabItem value="yarn" label="yarn">
 
 ```bash
-yarn add @circuit/core
+yarn add @compactor/core
 ```
 
   </TabItem>
 </Tabs>
 
-`@circuit/core` has **no dependencies** and runs in Node.js 20 or later, Deno, Bun and every modern
+`@compactor/core` has **no dependencies** and runs in Node.js 20 or later, Deno, Bun and every modern
 browser. It ships ES modules with TypeScript types included.
 
-Want the command-line tool instead? See [CLI](./cli.md) (`npm install -g @circuit/cli`).
+Want the command-line tool instead? See [CLI](./cli.md) (`npm install -g @compactor/cli`).
 
 ## Compress and decompress
 
 ```ts
-import { compress, decompress } from '@circuit/core';
+import { compress, decompress } from '@compactor/core';
 
 const value = compress('tick tock tick tock tick tock tick tock tick tock tick tock');
 // → 'C8}nT)rh144B9lL(E@8U^0jp;x]#' (59 characters → 28)
@@ -63,9 +63,9 @@ That's the whole API for most apps. Prefer a single import? The default export h
 functions:
 
 ```ts
-import circuit from '@circuit/core';
+import compactor from '@compactor/core';
 
-circuit.decompress(circuit.compress(text)); // text
+compactor.decompress(compactor.compress(text)); // text
 ```
 
 :::note Tiny inputs get longer, not shorter
@@ -113,5 +113,5 @@ TypeScript knows this too: `decompress(compress('x'))` is typed as `string`. Mor
 - [Text or binary output, and URL-safe values](./guides/output-and-dictionaries.md)
 - [Compressing large files with streams](./guides/large-files-and-streams.md)
 - [Handling errors](./guides/errors.md)
-- [The `circuit` command-line tool](./cli.md)
+- [The `compactor` command-line tool](./cli.md)
 - [Full API reference](./api-reference.md)

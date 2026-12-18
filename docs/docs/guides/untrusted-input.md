@@ -2,14 +2,14 @@
 id: untrusted-input
 title: Untrusted Input
 sidebar_label: Untrusted Input
-description: Safely decompress values from users, URLs and the network with Circuit's maxOutputBytes limit.
-keywords: [circuit, security, decompression bomb, zip bomb, maxOutputBytes, untrusted input]
+description: Safely decompress values from users, URLs and the network with Compactor's maxOutputBytes limit.
+keywords: [compactor, security, decompression bomb, zip bomb, maxOutputBytes, untrusted input]
 ---
 
 # Untrusted Input
 
 Decompressing a value someone else made is safe in the sense that matters most: a damaged or
-malicious value can only make `decompress` **throw a `CircuitError`**. It can't crash the process or
+malicious value can only make `decompress` **throw a `CompactorError`**. It can't crash the process or
 run code, and it can't make the decoder loop forever.
 
 What a hostile value _can_ do is be small and restore to something enormous. A 1.5 KB value can
@@ -37,5 +37,5 @@ upload.pipeThrough(createDecompressStream({ maxOutputBytes: 200 * 1024 * 1024 })
 - Set `maxOutputBytes` to the largest original you expect, not "something huge".
 - Keep checksums on (the default) so tampered values fail loudly instead of giving altered data.
 - Treat the decompressed content like any other user input: validate it, and parse JSON defensively.
-- Compression isn't encryption. Anyone can decompress a Circuit value, so don't use it to hide
+- Compression isn't encryption. Anyone can decompress a Compactor value, so don't use it to hide
   secrets. Encrypt or sign first if the content is private or must not be modified.

@@ -2,8 +2,8 @@
 id: large-files-and-streams
 title: Large Files and Streams
 sidebar_label: Large Files & Streams
-description: Compress and decompress files of any size with flat memory using Circuit's Web Streams API, in Node.js and the browser.
-keywords: [circuit, streaming compression, large files, web streams, transformstream, node.js, browser]
+description: Compress and decompress files of any size with flat memory using Compactor's Web Streams API, in Node.js and the browser.
+keywords: [compactor, streaming compression, large files, web streams, transformstream, node.js, browser]
 ---
 
 # Large Files and Streams
@@ -13,7 +13,7 @@ megabytes. For anything bigger (logs, backups, uploads, gigabyte exports) use th
 compress the data **in 8 MB blocks** as it flows, so memory stays flat however large the input is.
 
 ```ts
-import { createCompressStream, createDecompressStream } from '@circuit/core';
+import { createCompressStream, createDecompressStream } from '@compactor/core';
 ```
 
 Both are standard [Web Streams](https://developer.mozilla.org/docs/Web/API/Streams_API)
@@ -25,19 +25,19 @@ Both are standard [Web Streams](https://developer.mozilla.org/docs/Web/API/Strea
 ```ts
 import { createReadStream, createWriteStream } from 'node:fs';
 import { Readable, Writable } from 'node:stream';
-import { createCompressStream } from '@circuit/core';
+import { createCompressStream } from '@compactor/core';
 
 await Readable.toWeb(createReadStream('server.log'))
   .pipeThrough(createCompressStream())
-  .pipeTo(Writable.toWeb(createWriteStream('server.log.circuit')));
+  .pipeTo(Writable.toWeb(createWriteStream('server.log.compactor')));
 ```
 
 ## Node.js: decompress a file
 
 ```ts
-import { createDecompressStream } from '@circuit/core';
+import { createDecompressStream } from '@compactor/core';
 
-await Readable.toWeb(createReadStream('server.log.circuit'))
+await Readable.toWeb(createReadStream('server.log.compactor'))
   .pipeThrough(createDecompressStream())
   .pipeTo(Writable.toWeb(createWriteStream('server.log')));
 ```
@@ -79,7 +79,7 @@ Streams always write **binary** output; a dictionary doesn't apply.
 
 ## Good to know
 
-- **Streamed values are normal Circuit values.** `decompress()` reads them too, and `inspect()`
+- **Streamed values are normal Compactor values.** `decompress()` reads them too, and `inspect()`
   reports `method: 'stream'`. Use whichever fits the size.
 - **The decompress stream also reads non-streamed binary values** (`compress(…, { output: 'bytes' })`).
   It collects those and restores them at the end, since they weren't written in blocks. Text values
@@ -91,7 +91,7 @@ Streams always write **binary** output; a dictionary doesn't apply.
   fails with `CORRUPT_DATA` instead of finishing quietly with missing data. So does a value with
   something appended after it.
 - **Errors arrive through the stream.** A bad chunk or a damaged block makes the pipe reject, so
-  `await …pipeTo(…)` throws a [`CircuitError`](./errors.md).
+  `await …pipeTo(…)` throws a [`CompactorError`](./errors.md).
 
 ## Text pipeline example
 
@@ -108,4 +108,4 @@ const text = await new Response(
 
 ## Prefer the terminal?
 
-The [CLI](../cli.md) streams automatically: `circuit compress huge.sql` handles files of any size.
+The [CLI](../cli.md) streams automatically: `compactor compress huge.sql` handles files of any size.
