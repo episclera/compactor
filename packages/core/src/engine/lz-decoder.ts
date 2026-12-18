@@ -26,7 +26,17 @@ export function lzDecompress(payload: Uint8Array, outputLength: number): Uint8Ar
   if (!rc.validStart) throw damaged();
 
   const model = new Model();
-  const out = new Uint8Array(outputLength);
+  let out: Uint8Array;
+  try {
+    out = new Uint8Array(outputLength);
+  } catch (cause) {
+    throw new CircuitError(
+      'OUTPUT_TOO_LARGE',
+      'This value restores to more data than fits in memory here. Decompress it as a stream with ' +
+        'createDecompressStream(), or on a machine with more memory.',
+      { cause },
+    );
+  }
   let state = STATE_LITERAL;
   let rep0 = 0;
   let position = 0;

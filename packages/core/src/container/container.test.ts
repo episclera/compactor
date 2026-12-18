@@ -94,3 +94,40 @@ describe('container', () => {
     }
   });
 });
+
+describe('container hardening against forged values', () => {
+  it('rejects a tiny value that claims a huge size, before allocating', () => {
+    const packed = pack(new TextEncoder().encode('abc'.repeat(1000)), KIND_TEXT, options);
+    const header = readHeader(packed);
+    const payload = packed.subarray(header.payloadOffset);
+    const forged = new Uint8Array(1 + 8 + 4 + payload.length);
+    forged[0] = packed[0]!;
+    const end = writeVarint(forged, 1, 2 ** 45); // 32 TB
+    forged.set(packed.subarray(1 + varintSize(3000), header.payloadOffset), end);
+    const body = forged.subarray(0, end + 4 + payload.length);
+    body.set(payload, end + 4);
+    assert.throws(
+      () => unpack(body, Infinity),
+      (e) => isCircuitError(e, 'CORRUPT_DATA') && /could never hold/.test(e.message),
+    );
+  });
+
+  it('rejects stream blocks larger than the block size or "compressed" to no gain', () => {
+    const bytes = new Uint8Array(16);
+    const flags = (1 << 4) | (2 << 1) | KIND_BYTES; // format 1, blocks, no checksum
+    bytes[0] = flags;
+    let end = writeVarint(bytes, 1, 64 * 1024 * 1024);
+    bytes[end] = 0;
+    assert.throws(
+      () => unpack(bytes.subarray(0, end + 1), Infinity),
+      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+    );
+    end = writeVarint(bytes, 1, 10);
+    bytes[end++] = METHOD_LZ;
+    end = writeVarint(bytes, end, 10);
+    assert.throws(
+      () => unpack(bytes.subarray(0, end), Infinity),
+      (e) => isCircuitError(e, 'CORRUPT_DATA'),
+    );
+  });
+});

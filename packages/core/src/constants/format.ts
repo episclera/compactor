@@ -32,6 +32,16 @@ export const METHOD_BLOCKS = 2;
 /** Original bytes per block in a streamed value — what bounds a stream's memory use. */
 export const STREAM_BLOCK_BYTES = 8 * 1024 * 1024;
 
+/**
+ * The most output one byte of LZ payload can ever produce. Adaptive probabilities bottom out at
+ * 31/2048, so a maximal 274-byte repeat costs at least ~0.26 bits: about 8,300 bytes per payload
+ * byte, and ~8,200:1 is what long runs really reach. Twice that is a safe ceiling, which lets the
+ * decoder reject a forged size before allocating memory for it.
+ */
+export const MAX_LZ_EXPANSION = 16384;
+/** Fixed allowance on top of MAX_LZ_EXPANSION for very small payloads. */
+export const LZ_EXPANSION_SLACK = 64 * 1024;
+
 export const KIND_TEXT = 0;
 export const KIND_BYTES = 1;
 

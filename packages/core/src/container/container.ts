@@ -5,9 +5,12 @@ import {
   KIND_BYTES,
   KIND_TEXT,
   LEVEL_PRESETS,
+  LZ_EXPANSION_SLACK,
+  MAX_LZ_EXPANSION,
   METHOD_BLOCKS,
   METHOD_LZ,
   METHOD_STORED,
+  STREAM_BLOCK_BYTES,
 } from '../constants/index.ts';
 import { lzCompress } from '../engine/lz-encoder.ts';
 import { lzDecompress } from '../engine/lz-decoder.ts';
@@ -193,11 +196,15 @@ export function readBlockHeader(
   if (offset >= bytes.length) return undefined;
   const method = bytes[offset++]!;
   if (method !== METHOD_STORED && method !== METHOD_LZ) throwDamaged();
+  // The encoder never writes a block larger than STREAM_BLOCK_BYTES, and only compresses a block
+  // when that makes it smaller. Enforcing both bounds what a forged stream can make us buffer.
+  if (originalLength > STREAM_BLOCK_BYTES) throwDamaged();
   let payloadLength = originalLength;
   if (method === METHOD_LZ) {
     const payload = readVarint(bytes, offset);
     if (!payload) return bytes.length - offset >= 8 ? throwDamaged() : undefined;
     [payloadLength, offset] = payload;
+    if (payloadLength >= originalLength) throwDamaged();
   }
   let checksum: number | undefined;
   if (hasChecksum) {
@@ -226,6 +233,15 @@ export function decodeBlock(
     if (payload.length !== originalLength) throw truncated();
     data = payload.slice();
   } else {
+    // A forged header can claim any size; refuse one the payload could never produce before
+    // allocating memory for it.
+    if (originalLength > payload.length * MAX_LZ_EXPANSION + LZ_EXPANSION_SLACK) {
+      throw new CircuitError(
+        'CORRUPT_DATA',
+        `The compressed value claims to restore to ${formatBytes(originalLength)}, which its ` +
+          `${formatBytes(payload.length)} of data could never hold, so it is damaged or forged.`,
+      );
+    }
     data = lzDecompress(payload, originalLength);
   }
   if (checksum !== undefined && crc32(data) !== checksum) {
