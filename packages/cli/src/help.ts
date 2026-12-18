@@ -9,7 +9,7 @@ Usage
 Examples
   circuit compress report.pdf             writes report.pdf.circuit
   circuit decompress report.pdf.circuit   writes report.pdf
-  circuit compress --value "hello hello hello"
+  circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
   cat app.log | circuit compress > app.log.circuit
 
 Options
@@ -78,7 +78,7 @@ Safety
 Examples
   circuit decompress notes.txt.circuit            notes.txt.circuit → notes.txt
   circuit decompress backup.circuit -o - | less   read it without writing a file
-  circuit decompress --value "C8LO7Y,5+a4.0'"
+  circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
 `,
   inspect: `circuit inspect — show what's inside a compressed value, without restoring it
 

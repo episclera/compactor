@@ -27,10 +27,10 @@ failed run never leaves a half-written file behind.
 ## Values
 
 ```sh
-circuit compress --value "hello hello hello hello"
-# C8^~in~Y{&K)7Nw![Rh|;pM00
-circuit decompress --value "C8^~in~Y{&K)7Nw![Rh|;pM00"
-# hello hello hello hello
+circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
+# C8}nT)rh144B9lL(E@8U^0jp;x]#
+circuit decompress --value "C8}nT)rh144B9lL(E@8U^0jp;x]#"
+# tick tock tick tock tick tock tick tock tick tock tick tock
 circuit compress --value "$(cat state.json)" --dictionary url-safe   # safe to put in a URL
 ```
 

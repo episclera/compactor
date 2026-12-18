@@ -43,8 +43,8 @@ const COMPRESS_OPTIONS = ['level', 'dictionary', 'checksum', 'output'] as const;
  * (format, method, dictionary, original type, checksum) travels inside the value.
  *
  * @example
- * const packed = compress('hello hello hello hello');
- * decompress(packed); // 'hello hello hello hello'
+ * const packed = compress('tick tock tick tock tick tock tick tock tick tock tick tock'); // 'C8}nT)rh144B9lL(E@8U^0jp;x]#'
+ * decompress(packed); // 'tick tock tick tock tick tock tick tock tick tock tick tock'
  */
 export function compress(input: string, options?: TextOutputOptions): Compressed<string>;
 export function compress(input: Uint8Array, options?: TextOutputOptions): Compressed<Uint8Array>;

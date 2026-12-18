@@ -43,7 +43,7 @@ npm install --global @circuit/cli  # the `circuit` command
 ```sh
 circuit compress report.json               # → report.json.circuit
 circuit decompress report.json.circuit     # → report.json
-circuit compress --value "hello hello hello hello"
+circuit compress --value "tick tock tick tock tick tock tick tock tick tock tick tock"
 ```
 
 ## The Circuit algorithm
