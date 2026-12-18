@@ -40,7 +40,7 @@
     </g>
   </g>
   <text x="430" y="290" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="104" font-weight="800" fill="#EDEFEC" letter-spacing="-3">Circuit</text>
-  <text x="434" y="360" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" fill="#B3B9B5">Shrink your data into short strings</text>
-  <text x="434" y="410" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" fill="#B3B9B5">you can paste anywhere.</text>
+  <text x="434" y="360" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" fill="#B3B9B5">Compress your data</text>
+  <text x="434" y="410" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" fill="#B3B9B5">and save space.</text>
   <text x="434" y="480" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="30" fill="#A9D8B8">npm install @circuit/core</text>
 </svg>

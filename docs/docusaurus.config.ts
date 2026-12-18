@@ -5,7 +5,7 @@ import sidebars from './sidebars.ts';
 
 const REPO_URL = 'https://github.com/episclera/circuit';
 const SITE_URL = 'https://episclera.github.io/circuit/';
-const TAGLINE = 'Shrink your data into short strings you can paste anywhere.';
+const TAGLINE = 'Compress your data and save space.';
 
 // --- Footer "Docs" column, derived from the left sidebar ---------------------------------
 // One link per top-level section/page of the docs sidebar, so adding a page to `sidebars.ts`
@@ -100,7 +100,7 @@ const config: Config = {
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Node.js, browsers',
         description:
-          'A zero-dependency lossless compression library and CLI for JavaScript and TypeScript. Compresses text and files into short, paste-safe strings or compact binary, with streaming for large files.',
+          'A zero-dependency lossless compression library and CLI for JavaScript and TypeScript. Compresses text and files to save space, as compact binary or plain text, with streaming for large files.',
         url: SITE_URL,
         codeRepository: REPO_URL,
         license: 'https://opensource.org/licenses/MIT',

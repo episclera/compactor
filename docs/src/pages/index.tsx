@@ -32,24 +32,24 @@ function Icon({ d }: { d: string }): ReactNode {
 
 const FEATURES: { icon: string; title: string; body: ReactNode; to: string; cta: string }[] = [
   {
-    icon: 'M3 12h4l3-7 4 14 3-7h4',
-    title: 'Small and Paste-safe',
-    body: 'Your data gets smaller and stays plain text you can put anywhere.',
-    to: '/docs/guides/output-and-dictionaries',
-    cta: 'Learn more',
+    icon: 'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',
+    title: 'Save Space',
+    body: 'Text, JSON, logs and files get several times smaller.',
+    to: '/docs/how-it-works',
+    cta: 'See the numbers',
+  },
+  {
+    icon: 'M13 2L4 14h7l-1 8 9-12h-7z',
+    title: 'Fast',
+    body: 'Small values in microseconds, big files at megabytes per second.',
+    to: '/docs/guides/compression-levels',
+    cta: 'Pick a level',
   },
   {
     icon: 'M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z',
-    title: 'Nothing to Configure',
-    body: 'Every value knows how to restore itself, so decompressing just works.',
-    to: '/docs/getting-started',
-    cta: 'Get started',
-  },
-  {
-    icon: 'M4 6h16v4H4zM4 14h16v4H4z',
-    title: 'Any Size, Anywhere',
-    body: 'From a short string to a huge file, in the browser, on the server or in the terminal.',
-    to: '/docs/guides/large-files-and-streams',
+    title: 'Lossless and Reliable',
+    body: 'You get back exactly what you put in, and a built-in checksum catches any damage.',
+    to: '/docs/guides/errors',
     cta: 'Learn more',
   },
 ];
@@ -76,7 +76,7 @@ export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const description =
     'Circuit is a zero-dependency lossless compression library and CLI for JavaScript and ' +
-    'TypeScript: compress text and files into short, paste-safe strings or compact binary, with ' +
+    'TypeScript: compress text and files to save space, as compact binary or plain text, with ' +
     'streaming for large files.';
   return (
     <Layout title="Lossless compression for JavaScript" description={description}>
