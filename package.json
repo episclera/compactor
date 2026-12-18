@@ -20,7 +20,6 @@
     "test:cli": "npm run test -w @circuit/cli",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "git config core.hooksPath .githooks || true",
     "setup": "bash scripts/dev/setup.sh",
     "cli": "bash scripts/cli/run.sh",
     "roundtrip": "bash scripts/dev/roundtrip.sh",
